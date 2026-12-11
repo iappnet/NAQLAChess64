@@ -24,7 +24,7 @@ test('authenticated profile retrieved with caller token and owner filter',async(
 test('profile update uses verified identity and valid patch',async()=>{const r=await handle(request('/api/me',{method:'PATCH',headers:{...auth,'Content-Type':'application/json'},body:JSON.stringify({display_name:'Ali',theme:'dark'})}),env,upstream);assert.equal(r.status,200);assert.equal((await r.json()).profile.display_name,'Ali');});
 test('invalid patch, content type and size denied',async()=>{for(const [body,type,status] of [['{"id":"bad"}','application/json',400],['{','application/json',400],['{}','text/plain',415],['x'.repeat(4097),'application/json',413]] as const){assert.equal((await handle(request('/api/me',{method:'PATCH',headers:{...auth,'Content-Type':type},body}),env,upstream)).status,status);}});
 test('upstream outage returns a non-sensitive failure',async()=>{const r=await handle(request('/api/me',{headers:auth}),env,async()=>{throw new Error('secret');});assert.equal(r.status,503);assert.ok(!(await r.text()).includes('secret'));});
-test('FCM worker config injection only includes public config',async()=>{const r=await handle(request('/fcm-sw.js'),{...env,FIREBASE_API_KEY:'public-key',FIREBASE_APP_ID:'app',FIREBASE_PROJECT_ID:'project',FIREBASE_MESSAGING_SENDER_ID:'sender',FIREBASE_VAPID_KEY:'vapid',ASSETS:{fetch:async()=>new Response('/*bundle*/',{headers:{'Content-Type':'application/javascript'}})}});assert.equal(r.status,200);const body=await r.text();assert.ok(body.includes('public-key'));assert.ok(body.includes('/*bundle*/'));assert.ok(!body.includes('vapid'));assert.equal((await handle(request('/fcm-sw.js'),env)).status,503);});
+test('FCM worker config injection only includes public config',async()=>{const r=await handle(request('/fcm-sw.js'),{...env,FIREBASE_API_KEY:'AIza'+'A'.repeat(35),FIREBASE_APP_ID:'1:123:web:abcdef',FIREBASE_PROJECT_ID:'project',FIREBASE_MESSAGING_SENDER_ID:'123',FIREBASE_VAPID_KEY:Buffer.from([4,...Array(64).fill(1)]).toString('base64url'),ASSETS:{fetch:async()=>new Response('/*bundle*/',{headers:{'Content-Type':'application/javascript'}})}});assert.equal(r.status,200);const body=await r.text();assert.ok(body.includes('AIza'+'A'.repeat(35)));assert.ok(body.includes('/*bundle*/'));assert.ok(!body.includes('vapid'));assert.equal((await handle(request('/fcm-sw.js'),env)).status,503);});
 
 test('public source URL is restricted to HTTPS GitHub repositories',()=>{assert.equal(publicConfig({...env,SOURCE_URL:'https://github.com/example/NAQLAChess64'}).sourceUrl,'https://github.com/example/NAQLAChess64');assert.equal(publicConfig({...env,SOURCE_URL:'javascript:alert(1)'}).sourceUrl,null);});
 
@@ -40,5 +40,5 @@ test('Unicode display name max length remains codepoint based',()=>{
 });
 test('release version matches corrective P0',async()=>{
  const response=await handle(request('/api/health'),env);
- assert.equal((await response.json()).version,'0.1.3');
+ assert.equal((await response.json()).version,'0.1.11');
 });

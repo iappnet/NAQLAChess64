@@ -1,20 +1,28 @@
-# دليل تشغيل ونشر NAQLAChess64 P0
+# دليل تشغيل ونشر NAQLAChess64 — P0 v0.1.11
 
-## 1 — البيئة والأدوات
-استخدم Terminal في macOS أو PowerShell في Windows؛ أوامر pnpm وwrangler مشتركة. لا ترفع ملفات `.dev.vars*` أو `.env` أو بيانات حساباتك. Docker مطلوب لاختبارات Supabase المحلية فقط. ثبّت Node.js 24.24.0 وGit، ثم من مجلد المشروع:
+## 1 — تحديث الإصدار الحالي بأمان
+الاسم المعتمد `naqlachess64` للخدمات، و`NAQLAChess64` للمستودع. `staging` اسم منطقي فقط. GitHub Actions معطل مؤقتًا بقرار المالك، لا يلزم شراء أي خطة. قفل التبعيات لم يتغير؛ لا تستبدله ولا تستخدم audit fix. لا تعطل engine-strict أو Security Gate. لا تحتاج إلى إنشاء Supabase أو Firebase مرة أخرى.
+
+1. احتفظ بمجلد v0.1.10 كاملًا (مع .git وملف الإعدادات المحلي) كنسخة رجوع. فك v0.1.11 في مجلد جديد.
+2. انسخ `.dev.vars.staging` فقط من المشروع القديم إلى المجلد الجديد؛ لا تنقل `node_modules` أو dist أو caches. إذا كنت تريد المحافظة على مستودع Git المحلي فادمج محتويات الحزمة في نسخة عمل المستودع، مع استثناء `.git` وملفات الإعدادات المحلية. تحقق باستخدام `git status` و`git check-ignore .dev.vars.staging` قبل أي رفع. لا ترفع ملفات الأسرار أو تقارير فيها بيانات شخصية. لا تستخدم `git push --force`.
+3. داخل المجلد الجديد:
 
 ```sh
-nvm install 24.24.0
 nvm use 24.24.0
-npm install --global pnpm@10.11.0
-node -v
-pnpm -v
 pnpm run project:setup
+pnpm exec playwright install chromium webkit
+pnpm run test:e2e
 ```
 
-الأمر `nvm use 24.24.0` خاص ببيئة NVM؛ على Windows استخدم مدير Node المناسب. Node 22.24.0 لم يعد مطابقًا بسبب Firebase 13.5.0 و@firebase/ai 3.2.0؛ الإصدار الجديد يعتمد Node 24.24.0. لا يلزم تغيير Node الافتراضي للمشاريع الأخرى. `pnpm run project:setup` ينفذ الفحص، ثم يستخدم القفل المصحح المرفق (ويولد lockfile عند غيابه)، ويتحقق منه بوضع frozen قبل تدقيق جميع مستويات الثغرات (حتى Low)، ثم التثبيت والتحقق من CLI واختبارات Node وTypeScript وESLint وVitest والبناء والتدقيق وSBOM. أي فشل يوقف المسار. لا تستخدم `--force` أو `--ignore-peer-dependencies` أو `audit --ignore` أو تعطّل فحص الأمان. لا تنسخ أي lockfile تاريخي من reports إلى الجذر. قفل الجذر مشتق من القفل المولد على جهازك في v0.1.2 مع تغيير minimatch فقط. بعد نجاح الحل، ثبّت `pnpm-lock.yaml` الجديد في Git. لتشخيص أي فشل، أرسل رسالة الخطأ و`artifacts/audit-report.json` إن وُجد وملف القفل الجديد إن وُلد، دون أسرار. تشغيل GitHub Actions يحتاج قفلًا جديدًا ومراجعًا.
+تتوقف التهيئة عند أي خطأ. تقارير Playwright في `playwright-report` و`test-results` و`artifacts/playwright.json`. يعمل Playwright على Worker منفصل 8788 وfixture upstream على 8790، دون استخدام `.dev.vars.staging`. لا تضع أسرارًا في `.dev.vars.qa` أو `.dev.vars` العامة، ولا تنشر QA. إذا كان المنفذ محجوزًا أوقف العملية التي تستخدمه فقط بعد التأكد منها.
 
-**تسمية الموارد:** Cloudflare Worker وSupabase واسم Firebase Project هي `naqlachess64`. إذا كان Firebase Project ID محجوزًا عالميًا، استخدم المعرف الذي تخصصه الخدمة وسجله في FIREBASE_PROJECT_ID. Supabase project ref ليس الاسم المعروض. يبقى `staging` اسمًا منطقيًا لبيئة النشر وأوامر Wrangler وGitHub Environment فقط، ولا ينشئ Worker باسم `naqlachess64-staging`. الإنتاج محجوب بأمر pnpm في P0.
+4. التشغيل:
+
+```sh
+pnpm run project:dev
+```
+
+أعد فتح http://127.0.0.1:8787 أونلاين، ثم reload ليتم تحديث Service Worker. جرّب Settings باللغتين، offline reload، الحساب وحفظ الاسم والإشعارات. إذا لزم مسح بيانات الموقع، افعل ذلك في متصفح اختباري مع العلم أنه يمسح الجلسة والتفضيلات. لا تمسح بيانات Supabase.
 
 ## 2 — Supabase (بيئة التطوير)
 1. افتح https://supabase.com/dashboard وأنشئ مشروعًا جديدًا `naqlachess64` مستقلًا عن بلوتك؛ اختر منطقة قريبة من الجمهور المتوقع واحفظ كلمة مرور قاعدة البيانات في مدير كلمات المرور.
@@ -22,7 +30,7 @@ pnpm run project:setup
 3. Authentication → Providers → Email: فعّل التسجيل، تأكيد البريد، وحدد طول كلمة المرور 8 على الأقل. استخدم SMTP خاصًا بك للاختبار خارج قيود البريد الافتراضي. Google اختياري حتى تُكمل إعداد OAuth: أنشئ OAuth client في Google Cloud، أضف callback الذي يعرضه Supabase، ثم أضف Client ID وSecret في Supabase فقط. بعد ذلك غيّر GOOGLE_ENABLED إلى true في env.staging.vars داخل wrangler.jsonc. لا تضف Google client secret إلى Git أو Worker.
 4. Authentication → URL Configuration: ضع رابط Cloudflare staging النهائي كـSite URL، وأضف الرابط نفسه مع `/` إلى Redirect URLs؛ أضف `http://127.0.0.1:8787/` و`http://localhost:8787/` للاختبار فقط. لا تستخدم wildcard واسعًا في الإنتاج. تدفق PKCE يتطلب فتح رابط البريد في المتصفح نفسه حيث بدأ التسجيل أو الاستعادة.
 5. الضيف المحلي متاح دون حساب؛ الضيف السحابي اختياري. يبقى ANONYMOUS_ENABLED=false افتراضيًا. لا تفعّله على الإنترنت العام قبل إعداد حماية CAPTCHA المناسبة وربطها (خارج P0). للاختبار المغلق فقط فعّل Anonymous Sign-ins في Supabase ثم قيمة العلم. لا تستخدم نفس قاعدة بيانات بلوتك.
-6. طبّق migration من السورس، لا تنسخ SQL يدويًا إلى الإنتاج:
+6. للمشروع الجديد فقط، طبّق migration من السورس. إذا نجح تطبيق v0.1.3 لا تعِد إنشاء الجداول؛ الـmigration لم يتغير في v0.1.11.
 
 ```sh
 pnpm exec supabase login
@@ -40,73 +48,92 @@ pnpm exec supabase db push
 4. التسجيل التجريبي يتم من صفحة System status بعد النشر. هذه المرحلة تستقبل اختبار FCM؛ الإرسال من أحداث المباريات وتخزين الرموز على الخادم في P6/P7.
 
 ## 4 — اختبار محلي بالمتصفح
-انسخ `.dev.vars.example` إلى `.dev.vars.staging` واملأ القيم العامة، بما فيها SOURCE_URL إن توفر. في Mac: `cp .dev.vars.example .dev.vars.staging`؛ في PowerShell: `Copy-Item .dev.vars.example .dev.vars.staging`.
+إذا كان لديك ملف ناجح من v0.1.3 فانقله محليًا دون تعديله. للمشروع الجديد فقط انسخ `.dev.vars.example` إلى `.dev.vars.staging` واملأ القيم العامة، بما فيها SOURCE_URL. لا تستبدل ملفًا موجودًا.
 
 ```sh
-pnpm worker:dev
+pnpm run project:dev
 ```
 
 افتح `http://127.0.0.1:8787` (عنوان loopback يعد سياقًا آمنًا للـPWA)، جرّب اللغتين والحساب والتفضيلات. اختبار API يعمل دون تهيئة لكنه يبلغ عن عدم التهيئة. لا تستخدم `pnpm preview` للتحقق من الـAPI؛ استخدم Wrangler. وضع `pnpm dev` للتطوير السريع مع Worker منفصل على 8787، ولا يختبر PWA الإنتاجي.
 
-## 5 — Cloudflare Workers
-1. افتح https://dash.cloudflare.com → Workers & Pages. فعّل workers.dev subdomain إن لم يكن موجودًا. استخدم حسابك نفسه مع مشروع مستقل؛ لا تستخدم Pages Deploy بالتوازي مع GitHub Actions.
-2. سجّل الدخول محليًا: `pnpm exec wrangler login` ثم `pnpm exec wrangler whoami`.
-3. أنشئ Worker تجريبيًا بالنشر الأولي: `pnpm deploy:staging` بعد نجاح `pnpm run project:setup` (قبل إعداد القيم يعرض عدم التهيئة، لا تشارك الرابط للمستخدمين). أضف رابط workers.dev الناتج إلى Supabase Redirect URLs.
-4. أضف القيم التالية واحدة واحدة عبر `pnpm exec wrangler secret put NAME --env staging`، أو من Settings → Variables and Secrets. القيم Client public وليست كلمات مرور؛ استخدم secret bindings لتفادي نشرها في المستودع. لا تُدخل service_role.
-
-| NAME | القيمة |
-|---|---|
-| SUPABASE_URL | Project URL |
-| SUPABASE_PUBLISHABLE_KEY | Publishable أو anon key |
-| FIREBASE_API_KEY | apiKey |
-| FIREBASE_PROJECT_ID | projectId |
-| FIREBASE_MESSAGING_SENDER_ID | messagingSenderId |
-| FIREBASE_APP_ID | appId |
-| FIREBASE_AUTH_DOMAIN | authDomain (اختياري) |
-| FIREBASE_VAPID_KEY | Web Push public key |
-| SOURCE_URL | https://github.com/YOUR_OWNER/NAQLAChess64 (مستودع السورس المتوافق) |
-
-5. بعد إضافة القيم `pnpm deploy:staging`. افتح `/api/health` وتأكد من version 0.1.3 وphase P0 وconfigured كلاهما true. `/api/config` يعرض القيم العامة المسموح بها فقط؛ ليس إثباتًا للاتصال. `/api/me` بدون Authorization يجب أن يعيد 401. افتح الموقع وجرب تسجيل الدخول وتحديث الاسم. لا تشغّل production في P0.
-6. اختبار النشر: macOS/Linux `STAGING_URL=https://YOUR_WORKER.workers.dev node scripts/smoke.mjs`، PowerShell `$env:STAGING_URL='https://YOUR_WORKER.workers.dev'; node scripts/smoke.mjs`. هذا يفحص الوصول والإعدادات فقط وليس اتصال Auth أو FCM الحقيقي.
-
-## 6 — GitHub Actions
-1. أنشئ public repository باسم `NAQLAChess64`. تأكد من خلوه من بياناتك الخاصة. ارفع محتويات مجلد المشروع (بما فيها `.github` والـlockfile). مثال:
+## 5 — الاختبارات المحلية الكاملة (بديل GitHub Actions)
+ثبّت وشغّل Docker Engine أو Docker Desktop إن لم يكن موجودًا (على Mac يمكن استخدام Docker Desktop ضمن شروط استخدامه المجاني الشخصي أو بديل محلي مثل Colima). لا يحتاج Docker Hub أو Supabase إلى خطة مدفوعة في الاختبار المحلي. تأكد من `docker info`، ثم:
 
 ```sh
-git init -b main
+pnpm run project:verify
+```
+
+المسار يراجع القفل frozen ويجري التدقيق قبل التثبيت، ثم التثبيت، portable، TypeScript، ESLint، Vitest، بناء المتصفح وWorker، Playwright، قاعدة محلية معزولة وpgTAP، التدقيق مجددًا وSBOM. يبدأ مشروع Supabase محليًا من نسخة مؤقتة من config/migrations/tests/seed باسم مستقل ويوقفه بعد الاختبار. إذا كانت منافذ Supabase الافتراضية مستخدمة يتوقف؛ لا يحذف مشروعًا آخر. **لا ينفذ db reset على المشروع المرتبط أو السحابي.** يحتاج تنزيل Docker images في أول مرة. النتائج في `artifacts/local-devops-verify.json`. لا يعتبر اختبار SQL المحلي إثباتًا لعزل الحسابات على قاعدة السحابة.
+
+### حماية بيئة قاعدة الاختبار
+- `project:db:test` ينشئ شبكة bridge باسم فريد مع `com.docker.network.bridge.host_binding_ipv4=127.0.0.1` ويستخدم `supabase db start --network-id` (PostgreSQL فقط؛ لا حاجة إلى Studio أو Mailpit أو API لاختبارات SQL). لا يغير إعدادات Docker العامة ولا يستخدم شبكة مشروع آخر. يدعم Docker محليًا عبر Unix socket فقط؛ يرفض endpoint بعيدًا. يوصى Docker 28+ (لإصلاح وصول L2 إلى منافذ loopback في الإصدارات القديمة).
+- يفحص عضوية الشبكة الفعلية ومعرفها، واسم حاوية قاعدة البيانات، ووسوم المشروع، وربط المنافذ الفعلي بعد بدء قاعدة البيانات وقبل pgTAP. يظهر رمز السبب الآمن عند الرفض (مثل NON_LOOPBACK_BINDING أو NETWORK_MISMATCH). يجب أن يعيد pgTAP عددًا موجبًا وResult: PASS؛ لا يسمح باجتياز اختبار لم ينفذ. إذا ظهر 0.0.0.0 أو عنوان غير loopback يتوقف الاختبار ويحاول إيقاف المشروع وتنظيف الشبكة. التحقق الفعلي على Docker Desktop مطلوب؛ لا تعد هذه الآلية جدارًا ناريًا أو عزلاً عن مستخدمين آخرين على نفس الجهاز.
+- مخرجات Supabase المحلية تلتقط في الذاكرة وتعرض رسائل محددة وعدادات فقط؛ لا تظهر مفاتيح أو URL اتصال أو مخرجات خام في التقارير. لا تشغل supabase start مباشرة إذا أردت هذا المسار الآمن. إذا فشل التنظيف احتفظ بمسار العمل المؤقت الذي يطبعه السكربت، ثم تحقق منه قبل تشغيل `pnpm exec supabase stop --no-backup --workdir <WORKDIR>` وإزالة الشبكة الخاصة فقط؛ لا تستخدم prune أو --all.
+- تحذير inbucket أزيل في config.toml (local_smtp)، وCLI المثبت يبقى 2.122.1.
+
+## 6 — اختبار حسابين على Supabase
+استخدم حسابين اختباريين مؤكدين ومختلفين فقط. يمكن استخدام بريد عضو الفريق وفق قيود SMTP الافتراضية، أو إنشاء حسابات اختبار مؤكدة يدويًا للاختبار المحدد للعزل (ليس لإثبات تدفق تأكيد البريد). لا تستخدم بيانات مستخدم حقيقي آخر. شغّل الموقع المحلي على 8787 في Terminal أول ثم في Terminal ثان:
+
+```sh
+pnpm run project:cloud-test --confirm-test-accounts
+```
+
+سيعرض السكربت النطاق والمشروع المطلوبين، ويطلب كتابة TEST ثم إدخال البريد وكلمة المرور لكل حساب. لا يكتب الرموز وكلمات المرور في الملفات. يتحقق من القراءة والتعديل لكل هوية، ويرفض cross-account عبر Supabase REST، ويختبر كتابة الاسم عبر Worker ويعيد الاسم الأصلي. تحقق يدويًا من الاسم عند انقطاع الشبكة أثناء الاستعادة. النتيجة `artifacts/cloud-acceptance.json`. بعد النشر يمكن استخدام `SITE_URL=https://YOUR_WORKER.workers.dev pnpm run project:cloud-test --confirm-test-accounts`. استعادة كلمة المرور وGoogle Login والإشعارات تحتاج اختبارًا يدويًا مستقلاً؛ اتبع MANUAL-TEST-PLAN.md. لا تستبدل publishable key بمفتاح service_role.
+
+## 7 — Cloudflare Workers، النشر اليدوي بعد اجتياز بوابة الجودة
+- لا تشغّل production أو qa. اترك GitHub Actions معطلاً، ولا تفعل Workers Builds التلقائي. إذا لم تسجل الدخول: `pnpm exec wrangler login` ثم `pnpm exec wrangler whoami`.
+- راجع `wrangler.jsonc`، فيه `fetch_redirect_error` الذي ثبت نجاحه على جهازك. اسم Worker staging هو `naqlachess64`.
+- انشر بعد التحقق:
+
+```sh
+pnpm run project:deploy --confirm-staging
+```
+
+الأمر يعيد بوابة الجودة الكاملة قبل النشر؛ لا يطبق migration بعيدة أو يرفع `.dev.vars.staging` تلقائيًا. قاعدة بيانات المشروع الحالي مطبقة مسبقًا. للمشاريع الجديدة راجع خطوة migration أعلاه صراحةً. سجل رابط HTTPS الناتج من Wrangler. عند النشر الأول قد تظهر الخدمات غير مهيأة؛ لا تشارك الرابط للجمهور قبل التهيئة.
+
+- من Cloudflare Workers & Pages → naqlachess64 → Settings → Variables and Secrets أضف القيم العامة التي تستخدمها محليًا: SUPABASE_URL، SUPABASE_PUBLISHABLE_KEY، FIREBASE_API_KEY، FIREBASE_PROJECT_ID، FIREBASE_MESSAGING_SENDER_ID، FIREBASE_APP_ID، FIREBASE_AUTH_DOMAIN، FIREBASE_VAPID_KEY. `SOURCE_URL` متغير عام موجود في `env.staging.vars`؛ لا تضفه كسر. استخدم Secret bindings أو `pnpm exec wrangler secret put NAME --env staging` لكل قيمة؛ لا تستخدم كلمات مرور أو service_role. اترك GOOGLE_ENABLED وANONYMOUS_ENABLED false في vars حتى تهيئة Google وموافقة الاختبار المغلق للضيف. لا ترفع هذه الأعلام كسِرّ إذا كانت في vars.
+- Supabase Authentication → URL Configuration: اجعل Site URL رابط HTTPS المنشور، وأضف الرابط نفسه مع `/` إلى Redirect URLs مع إبقاء المحلي أثناء الاختبار. اختبر تأكيد البريد من المتصفح نفسه بسبب PKCE.
+
+```sh
+SITE_URL=https://YOUR_WORKER.workers.dev pnpm run project:smoke
+```
+
+Smoke يفحص health/version/config ورفض الطلب غير المصرح ومحتوى FCM worker وPWA assets. لا يثبت إرسال إشعار أو RLS. اختبر التسجيل والملف الشخصي وFCM والأجهزة الفعلية على HTTPS.
+
+## 8 — GitHub (تخزين السورس فقط في فترة التطوير)
+لا تفعّل Actions، لا تغير الخطة ولا تدفع اشتراكًا. احتفظ بالـworkflows اختياريًا. الفشل السابق Billing Lock قبل بدء المهمتين، وليس نتيجة اختبار CI. لا يلزم actions.lock لتشغيلنا المحلي. قبل رفع النسخة الجديدة تحقق من عدم وجود أسرار ضمن Git ثم commit وpush إلى المستودع الموجود. لا تنشئ مستودعًا ثانيًا. لا ترفع `artifacts/` أو `playwright-report/` أو test-results أو `.dev.vars*`.
+
+```sh
+git status
+git check-ignore .dev.vars.staging
 git add .
-git commit -m "P0 v0.1.3 corrective candidate"
-git remote add origin https://github.com/YOUR_OWNER/NAQLAChess64.git
-git push -u origin main
+git diff --cached --stat
+git commit -m "P0 v0.1.11 corrective update"
+git push origin main
 ```
 
-إذا لم تتمكن من توليد lockfile محليًا، بعد أول رفع اذهب إلى Actions → Bootstrap dependency lock → Run workflow؛ نزّل artifact ثم ضع pnpm-lock.yaml في الجذر وراجعه وارفعه. CI يتوقف عمدًا إذا لم يوجد lockfile.
-2. Settings → Actions → General: السماح بالـActions اللازمة، Default workflow permissions = Read. Settings → Branch protection/rulesets: اشترط نجاح `verify` و`database` قبل الدمج، وراجع أي تغيير في workflow. إذا لم تتوفر الحماية في خطتك، نفّذ المراجعة يدويًا قبل الدمج.
-3. Actions → CI - P0 quality gate: راجع كل مهمة، ونزّل qa-build-reports. يمنع النشر إذا فشل اختبار أو audit. الخطوة الخاصة بـPlaywright تحتاج Chromium وWebKit ويجري تثبيتهما آليًا.
-4. لتفعيل النشر التلقائي بعد النجاح: Settings → Environments → New environment `staging`. أضف Environment Secrets `CLOUDFLARE_API_TOKEN` (صلاحية Workers Scripts Edit على الحساب المحدد فقط)، `CLOUDFLARE_ACCOUNT_ID`، `SUPABASE_ACCESS_TOKEN`، `SUPABASE_DB_PASSWORD`. Environment Variables: `SUPABASE_PROJECT_REF` و`STAGING_URL`. في Repository Variables أضف `ENABLE_STAGING_DEPLOY=true` فقط بعد النشر الأول وإعداد الخدمات. لا تسمح بتمرير أسرار إلى PR من fork. استخدم GitHub Environment approval إن توفر. الإجراء ينشر فقط commit ناجحًا من main، وليس PR، ويتحقق من HEAD قبل النشر. احصر الرموز والصلاحيات في staging.
-5. لا تفعل Workers Builds automatic deployment في Cloudflare مع هذا المسار لتفادي تكرار النشر. لا يوجد نشر تلقائي للإنتاج في P0.
+عند إعادة تفعيل Actions مستقبلاً راجع قيد الفوترة ومصادر actions وثبّت SHA وactions.lock بعد توفر الأداة. يبقى النشر التلقائي مقيدًا بالمتغير ENABLE_STAGING_DEPLOY وبنجاح CI. لا تضع كلمات المرور في ملفات yaml.
 
-## 7 — اختبار قاعدة البيانات محليًا (اختياري محليًا، إلزامي في CI)
-شغّل Docker Desktop/Engine:
-
-```sh
-pnpm exec supabase start
-pnpm exec supabase db reset --local
-pnpm db:test
-pnpm exec supabase stop --no-backup
-```
-
-**لا تستخدم db reset دون --local.** القيم المحلية من `pnpm exec supabase status`؛ لا ترفعها. راجع MANUAL-TEST-PLAN.md للاختبار الفعلي على staging.
-
-## 8 — إرسال نتائج التجربة
-أرسل رابط staging العام، نسخة من أسماء الاختبارات/حالاتها، artifacts من CI، Console errors بعد إخفاء الأسرار والرموز، وأي خطأ مع Request ID. لا ترسل بيانات الحساب أو access tokens. إذا فشل build أرسل النص الكامل لرسالة الخطأ. لا تنتقل إلى P1 إلى أن يتم إغلاق معايير P0.
+## 9 — حزمة محلية وتقارير
+`pnpm run project:release` يتطلب Git HEAD نظيفًا ومراجعًا، وينفذ بوابة الجودة ثم يصنع ZIP من الملفات الملتزم بها مع SHA256. تقارير QA في artifacts منفصلة وليست داخل git archive. لا يعني نجاحه اعتماد P0 السحابي. أرسل النتائج دون ملفات إعدادات أو رموز أو كلمات مرور. وثائق القبول تبين المتبقي.
 
 ## المراجع الرسمية
+- https://developers.cloudflare.com/workers/runtime-apis/fetch/
 - https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/
-- https://developers.cloudflare.com/workers/wrangler/environments/
-- https://supabase.com/docs/guides/auth/auth-anonymous
-- https://supabase.com/docs/guides/auth/passwords
+- https://developers.cloudflare.com/workers/configuration/secrets/
+- https://supabase.com/docs/guides/local-development/cli/getting-started
 - https://supabase.com/docs/guides/deployment/database-migrations
 - https://firebase.google.com/docs/cloud-messaging/web/get-started
 - https://firebase.google.com/docs/cloud-messaging/web/receive-messages
-- https://docs.github.com/actions
+
+- https://supabase.com/docs/guides/local-development
+- https://docs.docker.com/engine/network/port-publishing/
+
+## عزل منفذ PostgreSQL (من v0.1.9)
+يستخدم `project:db:test` وسيط Docker API مؤقتًا على Unix socket خاص بصلاحية 0600، داخل مجلد مؤقت 0700، ويضبط DOCKER_HOST لعمليات Supabase فقط. يفرض ربط IPv4 loopback في طلب إنشاء الحاوية، ويرفض host networking والنشر الآلي وغياب إثبات مرور الإنشاء بالوسيط. ثم يفحص Docker inspect للمنافذ الفعلية. لا تعديل لإعدادات Docker العامة. macOS/Linux فقط لهذا المسار. لا تستخدم CLI start مباشرة؛ لا تعطل الحماية. إذا ظهر فشل، أرسل artifacts/local-devops-db.json والسجل الآمن.
+
+## v0.1.10 — تشخيص تعليق قاعدة البيانات
+شغّل `docker info` ثم `pnpm run project:db:test`. يطبع السكربت اسم مشروع QA ومجلده المؤقت، ومخرجات محددة آمنة مباشرة، ونبضة كل 15 ثانية مع آخر فئة عملية Docker. لا تظهر مفاتيح أو أجسام طلبات. المهلات: بدء 600 ثانية، pgTAP 300، إيقاف 120. عند انتهاء المهلة أو المقاطعة أثناء CLI يحاول تنظيف بيئة QA فقط. لا تحذف حاويات أو شبكات مشاريع أخرى. أرسل السجل الآمن و`artifacts/local-devops-db.json` عند الفشل. لا تنشر قبل PASS كامل.
+
+## v0.1.11 — تصحيح انتظار Docker
+أوقف الاختبار السابق إن بقي معلقًا. نظّف حاوية مشروع QA المحدد وشبكته فقط بعد التحقق من الاسم؛ لا تمس Qdrant أو أي صور أو وحدات تخزين. تأكد أن المنفذ 54322 أصبح متاحًا. بعد فك الحزمة ونقل `.dev.vars.staging` وحده، نفّذ project:setup ثم project:db:test. عند النجاح يجب ظهور فحص loopback وpgTAP 13/13 والإيقاف. إذا فشل أرسل السجل الآمن وتقرير JSON. لا نشر قبل اجتياز project:verify.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-export const VERSION = '0.1.3';
+export const VERSION = '0.1.11';
 export const PHASE = 'P0';
 export const VARIANTS = ['standard', 'chess960'] as const;
 export type Variant = typeof VARIANTS[number];
@@ -30,4 +30,11 @@ export function parseProfilePatch(input:unknown):Partial<Omit<Profile,'id'>>|nul
  if ('locale' in o){if(!LOCALES.includes(o.locale as Locale))return null;result.locale=o.locale as Locale;}
  if ('theme' in o){if(!THEMES.includes(o.theme as Theme))return null;result.theme=o.theme as Theme;}
  return result;
+}
+
+export type Diagnostics = {supabaseAuth:'available'|'unavailable'|'notConfigured';firebaseConfig:'validFormat'|'invalidFormat'|'notConfigured'};
+export function validFirebaseConfig(c:FirebaseConfig):boolean{
+ if(!/^AIza[A-Za-z0-9_-]{35}$/.test(c.apiKey)||! /^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(c.projectId)||! /^\d+$/.test(c.messagingSenderId)||!new RegExp('^1:'+c.messagingSenderId+':web:[a-fA-F0-9]+$').test(c.appId))return false;
+ if(c.authDomain&&!/^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(c.authDomain))return false;
+ try{if(!/^[A-Za-z0-9_-]{87}$/.test(c.vapidKey))return false;const decoded=atob(c.vapidKey.replace(/-/g,'+').replace(/_/g,'/')+'=');return decoded.length===65&&decoded.charCodeAt(0)===4;}catch{return false;}
 }

@@ -46,7 +46,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
-          pnpm deploy:staging
+          pnpm exec wrangler deploy --env staging
       - name: Test deployed site
         env:
           STAGING_URL: ${{ vars.STAGING_URL }}

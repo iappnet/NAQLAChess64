@@ -1,0 +1,9 @@
+Runtime: Node v22.16.0 (portable tests only; target Node 24.24.0 unavailable)
+Portable tests: 40 passed / 40; actual runtime handler, SW VM, DevOps process fixture tests.
+Core API and contracts: tsc 5.8.3 strict noEmit PASS (dependency-free).
+TS/TSX syntax transpile: 23 checked, 0 diagnostics. Not dependency-aware typecheck.
+JS/MJS node --check: PASS (see script-syntax.log).
+Device-proven pnpm lock compared byte for byte: PASS (same SHA256).
+Registry connection: failed DNS, see npm-registry.log.
+Full frozen install, live audit, frontend typecheck/ESLint/Vitest/Vite, Wrangler runtime, Playwright, pgTAP/Docker and remote services: NOT RUN in this environment.
+Portable HTTP smoke: 6/6 PASS. No Workerd claim.

@@ -1,0 +1,263 @@
+TAP version 13
+# (node:4898) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Firebase public config validator checks format and matching sender ID
+ok 1 - Firebase public config validator checks format and matching sender ID
+  ---
+  duration_ms: 1.556897
+  type: 'test'
+  ...
+# Subtest: diagnostics uses real upstream response and does not expose returned settings or key
+ok 2 - diagnostics uses real upstream response and does not expose returned settings or key
+  ---
+  duration_ms: 40.301859
+  type: 'test'
+  ...
+# Subtest: diagnostics reports upstream failure and incomplete FCM without fake success
+ok 3 - diagnostics reports upstream failure and incomplete FCM without fake success
+  ---
+  duration_ms: 1.609967
+  type: 'test'
+  ...
+# Subtest: profile response cannot return another user or malformed profile
+ok 4 - profile response cannot return another user or malformed profile
+  ---
+  duration_ms: 3.584263
+  type: 'test'
+  ...
+# Subtest: Worker compatibility and QA isolation configured; reviewed dependency lock unchanged
+ok 5 - Worker compatibility and QA isolation configured; reviewed dependency lock unchanged
+  ---
+  duration_ms: 0.770752
+  type: 'test'
+  ...
+# Subtest: actual SW runtime precaches canonical root and serves navigation offline
+ok 6 - actual SW runtime precaches canonical root and serves navigation offline
+  ---
+  duration_ms: 4.573794
+  type: 'test'
+  ...
+# Subtest: actual SW runtime never intercepts API, auth callback, FCM or mutation
+ok 7 - actual SW runtime never intercepts API, auth callback, FCM or mutation
+  ---
+  duration_ms: 2.084762
+  type: 'test'
+  ...
+# Subtest: actual SW runtime rejects redirected precache and removes incomplete cache
+ok 8 - actual SW runtime rejects redirected precache and removes incomplete cache
+  ---
+  duration_ms: 1.676758
+  type: 'test'
+  ...
+# Subtest: invalid Firebase values are not returned as public config
+ok 9 - invalid Firebase values are not returned as public config
+  ---
+  duration_ms: 0.786736
+  type: 'test'
+  ...
+# (node:4899) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Local DevOps deploy requires explicit confirmation before invoking any command
+ok 10 - Local DevOps deploy requires explicit confirmation before invoking any command
+  ---
+  duration_ms: 101.516454
+  type: 'test'
+  ...
+# Subtest: Local DevOps deploy stops before install and deploy if strict audit fails
+ok 11 - Local DevOps deploy stops before install and deploy if strict audit fails
+  ---
+  duration_ms: 161.275261
+  type: 'test'
+  ...
+# (node:4910) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"event":"api_error","requestId":"e7c60e9e-40ae-462a-8707-9fdb47382033","route":"/api/me","kind":"Error"}
+# Subtest: variant allowlist
+ok 12 - variant allowlist
+  ---
+  duration_ms: 1.89724
+  type: 'test'
+  ...
+# Subtest: preference defaults and sanitation
+ok 13 - preference defaults and sanitation
+  ---
+  duration_ms: 0.289416
+  type: 'test'
+  ...
+# Subtest: profile validation and no mass assignment
+ok 14 - profile validation and no mass assignment
+  ---
+  duration_ms: 0.416788
+  type: 'test'
+  ...
+# Subtest: reject secret and non-HTTPS configuration
+ok 15 - reject secret and non-HTTPS configuration
+  ---
+  duration_ms: 0.485783
+  type: 'test'
+  ...
+# Subtest: legacy anon JWT role only
+ok 16 - legacy anon JWT role only
+  ---
+  duration_ms: 0.374845
+  type: 'test'
+  ...
+# Subtest: liveness truthful without service configuration
+ok 17 - liveness truthful without service configuration
+  ---
+  duration_ms: 28.310334
+  type: 'test'
+  ...
+# Subtest: config allowlist does not expose arbitrary env secrets
+ok 18 - config allowlist does not expose arbitrary env secrets
+  ---
+  duration_ms: 0.824773
+  type: 'test'
+  ...
+# Subtest: HTTP routing and methods
+ok 19 - HTTP routing and methods
+  ---
+  duration_ms: 1.402664
+  type: 'test'
+  ...
+# Subtest: protected route requires token and configuration
+ok 20 - protected route requires token and configuration
+  ---
+  duration_ms: 1.06096
+  type: 'test'
+  ...
+# Subtest: cross-origin request rejected
+ok 21 - cross-origin request rejected
+  ---
+  duration_ms: 0.711313
+  type: 'test'
+  ...
+# Subtest: invalid session rejected by upstream identity provider
+ok 22 - invalid session rejected by upstream identity provider
+  ---
+  duration_ms: 1.786663
+  type: 'test'
+  ...
+# Subtest: authenticated profile retrieved with caller token and owner filter
+ok 23 - authenticated profile retrieved with caller token and owner filter
+  ---
+  duration_ms: 1.468073
+  type: 'test'
+  ...
+# Subtest: profile update uses verified identity and valid patch
+ok 24 - profile update uses verified identity and valid patch
+  ---
+  duration_ms: 1.813023
+  type: 'test'
+  ...
+# Subtest: invalid patch, content type and size denied
+ok 25 - invalid patch, content type and size denied
+  ---
+  duration_ms: 3.163499
+  type: 'test'
+  ...
+# Subtest: upstream outage returns a non-sensitive failure
+ok 26 - upstream outage returns a non-sensitive failure
+  ---
+  duration_ms: 0.733085
+  type: 'test'
+  ...
+# Subtest: FCM worker config injection only includes public config
+ok 27 - FCM worker config injection only includes public config
+  ---
+  duration_ms: 5.699592
+  type: 'test'
+  ...
+# Subtest: public source URL is restricted to HTTPS GitHub repositories
+ok 28 - public source URL is restricted to HTTPS GitHub repositories
+  ---
+  duration_ms: 0.234373
+  type: 'test'
+  ...
+# Subtest: all forbidden C0, DEL and bidi control codepoints rejected
+ok 29 - all forbidden C0, DEL and bidi control codepoints rejected
+  ---
+  duration_ms: 2.04327
+  type: 'test'
+  ...
+# Subtest: Unicode display name max length remains codepoint based
+ok 30 - Unicode display name max length remains codepoint based
+  ---
+  duration_ms: 0.138278
+  type: 'test'
+  ...
+# Subtest: release version matches corrective P0
+ok 31 - release version matches corrective P0
+  ---
+  duration_ms: 0.395736
+  type: 'test'
+  ...
+# (node:4943) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: minimatch override and candidate lock retain the corrected version
+ok 32 - minimatch override and candidate lock retain the corrected version
+  ---
+  duration_ms: 1.316424
+  type: 'test'
+  ...
+# Subtest: historical audit remains failed and separate from the current candidate
+ok 33 - historical audit remains failed and separate from the current candidate
+  ---
+  duration_ms: 0.299632
+  type: 'test'
+  ...
+# (node:4977) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: runtime policy rejects previous Node and pre-security-patch Node 24
+ok 34 - runtime policy rejects previous Node and pre-security-patch Node 24
+  ---
+  duration_ms: 0.691252
+  type: 'test'
+  ...
+# Subtest: runtime policy accepts approved Node 24 series
+ok 35 - runtime policy accepts approved Node 24 series
+  ---
+  duration_ms: 0.121823
+  type: 'test'
+  ...
+# Subtest: runtime and setup configuration are synchronized
+ok 36 - runtime and setup configuration are synchronized
+  ---
+  duration_ms: 0.80934
+  type: 'test'
+  ...
+# (node:4984) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: audit permits valid nonempty clean graph
+ok 37 - audit permits valid nonempty clean graph
+  ---
+  duration_ms: 1.096523
+  type: 'test'
+  ...
+# Subtest: audit rejects low and higher severity findings
+ok 38 - audit rejects low and higher severity findings
+  ---
+  duration_ms: 0.252921
+  type: 'test'
+  ...
+# Subtest: audit rejects missing, empty, invalid or inconsistent report
+ok 39 - audit rejects missing, empty, invalid or inconsistent report
+  ---
+  duration_ms: 0.156726
+  type: 'test'
+  ...
+# Subtest: original audit baseline has 84 distinct advisories and 98 reported instances
+ok 40 - original audit baseline has 84 distinct advisories and 98 reported instances
+  ---
+  duration_ms: 3.645205
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 444.387943

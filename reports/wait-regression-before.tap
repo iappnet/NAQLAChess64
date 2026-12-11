@@ -1,0 +1,32 @@
+TAP version 13
+# (node:10893) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: container wait acknowledgement arrives before start and exit body
+not ok 1 - container wait acknowledgement arrives before start and exit body
+  ---
+  duration_ms: 1519.204416
+  type: 'test'
+  location: '/tmp/naqlafix/NAQLAChess64/tests/unit/docker-loopback.node.test.ts:35:1'
+  failureType: 'testCodeFailure'
+  error: 'wait acknowledgement was buffered'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ClientRequest.<anonymous> (file:///tmp/naqlafix/NAQLAChess64/tests/unit/docker-loopback.node.test.ts:56:42)
+    Object.onceWrapper (node:events:632:28)
+    ClientRequest.emit (node:events:518:28)
+    Socket.emitRequestTimeout (node:_http_client:863:9)
+    Object.onceWrapper (node:events:632:28)
+    Socket.emit (node:events:530:35)
+    Socket._onTimeout (node:net:609:8)
+    listOnTimeout (node:internal/timers:588:17)
+    process.processTimers (node:internal/timers:523:7)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1835.648174

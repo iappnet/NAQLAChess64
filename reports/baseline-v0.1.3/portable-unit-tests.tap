@@ -1,0 +1,193 @@
+TAP version 13
+# (node:2078) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"event":"api_error","requestId":"f4cdb0a1-810c-40d3-a4b4-f35b4230b91b","route":"/api/me","kind":"Error"}
+# Subtest: variant allowlist
+ok 1 - variant allowlist
+  ---
+  duration_ms: 2.632687
+  type: 'test'
+  ...
+# Subtest: preference defaults and sanitation
+ok 2 - preference defaults and sanitation
+  ---
+  duration_ms: 0.362577
+  type: 'test'
+  ...
+# Subtest: profile validation and no mass assignment
+ok 3 - profile validation and no mass assignment
+  ---
+  duration_ms: 0.588269
+  type: 'test'
+  ...
+# Subtest: reject secret and non-HTTPS configuration
+ok 4 - reject secret and non-HTTPS configuration
+  ---
+  duration_ms: 0.631313
+  type: 'test'
+  ...
+# Subtest: legacy anon JWT role only
+ok 5 - legacy anon JWT role only
+  ---
+  duration_ms: 1.926024
+  type: 'test'
+  ...
+# Subtest: liveness truthful without service configuration
+ok 6 - liveness truthful without service configuration
+  ---
+  duration_ms: 29.269567
+  type: 'test'
+  ...
+# Subtest: config allowlist does not expose arbitrary env secrets
+ok 7 - config allowlist does not expose arbitrary env secrets
+  ---
+  duration_ms: 0.890415
+  type: 'test'
+  ...
+# Subtest: HTTP routing and methods
+ok 8 - HTTP routing and methods
+  ---
+  duration_ms: 1.416019
+  type: 'test'
+  ...
+# Subtest: protected route requires token and configuration
+ok 9 - protected route requires token and configuration
+  ---
+  duration_ms: 1.094213
+  type: 'test'
+  ...
+# Subtest: cross-origin request rejected
+ok 10 - cross-origin request rejected
+  ---
+  duration_ms: 0.777224
+  type: 'test'
+  ...
+# Subtest: invalid session rejected by upstream identity provider
+ok 11 - invalid session rejected by upstream identity provider
+  ---
+  duration_ms: 1.740479
+  type: 'test'
+  ...
+# Subtest: authenticated profile retrieved with caller token and owner filter
+ok 12 - authenticated profile retrieved with caller token and owner filter
+  ---
+  duration_ms: 1.422949
+  type: 'test'
+  ...
+# Subtest: profile update uses verified identity and valid patch
+ok 13 - profile update uses verified identity and valid patch
+  ---
+  duration_ms: 2.113322
+  type: 'test'
+  ...
+# Subtest: invalid patch, content type and size denied
+ok 14 - invalid patch, content type and size denied
+  ---
+  duration_ms: 3.399504
+  type: 'test'
+  ...
+# Subtest: upstream outage returns a non-sensitive failure
+ok 15 - upstream outage returns a non-sensitive failure
+  ---
+  duration_ms: 0.785907
+  type: 'test'
+  ...
+# Subtest: FCM worker config injection only includes public config
+ok 16 - FCM worker config injection only includes public config
+  ---
+  duration_ms: 1.338642
+  type: 'test'
+  ...
+# Subtest: public source URL is restricted to HTTPS GitHub repositories
+ok 17 - public source URL is restricted to HTTPS GitHub repositories
+  ---
+  duration_ms: 0.323749
+  type: 'test'
+  ...
+# Subtest: all forbidden C0, DEL and bidi control codepoints rejected
+ok 18 - all forbidden C0, DEL and bidi control codepoints rejected
+  ---
+  duration_ms: 0.596761
+  type: 'test'
+  ...
+# Subtest: Unicode display name max length remains codepoint based
+ok 19 - Unicode display name max length remains codepoint based
+  ---
+  duration_ms: 0.302908
+  type: 'test'
+  ...
+# Subtest: release version matches corrective P0
+ok 20 - release version matches corrective P0
+  ---
+  duration_ms: 3.659847
+  type: 'test'
+  ...
+# (node:2079) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: minimatch override and candidate lock retain the corrected version
+ok 21 - minimatch override and candidate lock retain the corrected version
+  ---
+  duration_ms: 2.679367
+  type: 'test'
+  ...
+# Subtest: historical audit remains failed and separate from the current candidate
+ok 22 - historical audit remains failed and separate from the current candidate
+  ---
+  duration_ms: 0.554487
+  type: 'test'
+  ...
+# (node:2080) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: runtime policy rejects previous Node and pre-security-patch Node 24
+ok 23 - runtime policy rejects previous Node and pre-security-patch Node 24
+  ---
+  duration_ms: 1.381236
+  type: 'test'
+  ...
+# Subtest: runtime policy accepts approved Node 24 series
+ok 24 - runtime policy accepts approved Node 24 series
+  ---
+  duration_ms: 0.298431
+  type: 'test'
+  ...
+# Subtest: runtime and setup configuration are synchronized
+ok 25 - runtime and setup configuration are synchronized
+  ---
+  duration_ms: 1.618905
+  type: 'test'
+  ...
+# (node:2111) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: audit permits valid nonempty clean graph
+ok 26 - audit permits valid nonempty clean graph
+  ---
+  duration_ms: 0.805857
+  type: 'test'
+  ...
+# Subtest: audit rejects low and higher severity findings
+ok 27 - audit rejects low and higher severity findings
+  ---
+  duration_ms: 0.206973
+  type: 'test'
+  ...
+# Subtest: audit rejects missing, empty, invalid or inconsistent report
+ok 28 - audit rejects missing, empty, invalid or inconsistent report
+  ---
+  duration_ms: 0.151078
+  type: 'test'
+  ...
+# Subtest: original audit baseline has 84 distinct advisories and 98 reported instances
+ok 29 - original audit baseline has 84 distinct advisories and 98 reported instances
+  ---
+  duration_ms: 3.758606
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 342.974053

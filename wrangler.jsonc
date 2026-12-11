@@ -3,6 +3,7 @@
   "name": "naqlachess64",
   "main": "apps/api/src/index.ts",
   "compatibility_date": "2025-11-01",
+  "compatibility_flags": ["fetch_redirect_error"],
   "assets": {
     "directory": "./apps/web/dist",
     "binding": "ASSETS",
@@ -22,7 +23,8 @@
       "vars": {
         "APP_ENV": "staging",
         "GOOGLE_ENABLED": "false",
-        "ANONYMOUS_ENABLED": "false"
+        "ANONYMOUS_ENABLED": "false",
+        "SOURCE_URL": "https://github.com/iappnet/NAQLAChess64"
       },
       "assets": {
         "directory": "./apps/web/dist",
@@ -33,6 +35,11 @@
           "/fcm-sw.js"
         ]
       }
+    },
+    "qa": {
+      "name": "naqlachess64-local-qa",
+      "vars": {"APP_ENV":"qa","GOOGLE_ENABLED":"false","ANONYMOUS_ENABLED":"false"},
+      "assets": {"directory":"./apps/web/dist","binding":"ASSETS","not_found_handling":"single-page-application","run_worker_first":["/api/*","/fcm-sw.js"]}
     },
     "production": {
       "name": "naqlachess64-production",

@@ -1,0 +1,2 @@
+21b486e886f46a1eb5e83c632c7ff93111c8aee0dbdde818ef7357d1443ee6ec  pnpm-lock.yaml
+8f6898c048fd2aaa565975bc649650c1d7efb3433bc573d2f7388cbacd3da3a2  supabase/migrations/20261210000100_foundation.sql

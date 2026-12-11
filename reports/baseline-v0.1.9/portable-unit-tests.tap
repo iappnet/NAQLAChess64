@@ -1,0 +1,438 @@
+TAP version 13
+# (node:6562) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"level":"warn","event":"upstream_unavailable","requestId":"7578f3da-21d8-44d6-83d5-09994635fbe4","route":"/api/diagnostics","stage":"diagnostics","status":403}
+# {"level":"error","event":"upstream_failure","kind":"Error","requestId":"7789e58c-448d-4fc7-b2ea-c87c90e82c9c","route":"/api/diagnostics","stage":"diagnostics","status":503}
+# Subtest: Firebase public config validator checks format and matching sender ID
+ok 1 - Firebase public config validator checks format and matching sender ID
+  ---
+  duration_ms: 6.590675
+  type: 'test'
+  ...
+# Subtest: diagnostics uses real upstream response and does not expose returned settings or key
+ok 2 - diagnostics uses real upstream response and does not expose returned settings or key
+  ---
+  duration_ms: 56.422011
+  type: 'test'
+  ...
+# Subtest: diagnostics reports upstream failure and incomplete FCM without fake success
+ok 3 - diagnostics reports upstream failure and incomplete FCM without fake success
+  ---
+  duration_ms: 2.626591
+  type: 'test'
+  ...
+# Subtest: profile response cannot return another user or malformed profile
+ok 4 - profile response cannot return another user or malformed profile
+  ---
+  duration_ms: 9.128495
+  type: 'test'
+  ...
+# Subtest: Worker compatibility and QA isolation configured; reviewed dependency lock unchanged
+ok 5 - Worker compatibility and QA isolation configured; reviewed dependency lock unchanged
+  ---
+  duration_ms: 1.054239
+  type: 'test'
+  ...
+# Subtest: actual SW runtime precaches canonical root and serves navigation offline
+ok 6 - actual SW runtime precaches canonical root and serves navigation offline
+  ---
+  duration_ms: 14.155738
+  type: 'test'
+  ...
+# Subtest: actual SW runtime never intercepts API, auth callback, FCM or mutation
+ok 7 - actual SW runtime never intercepts API, auth callback, FCM or mutation
+  ---
+  duration_ms: 2.875489
+  type: 'test'
+  ...
+# Subtest: actual SW runtime rejects redirected precache and removes incomplete cache
+ok 8 - actual SW runtime rejects redirected precache and removes incomplete cache
+  ---
+  duration_ms: 18.79748
+  type: 'test'
+  ...
+# Subtest: invalid Firebase values are not returned as public config
+ok 9 - invalid Firebase values are not returned as public config
+  ---
+  duration_ms: 5.463885
+  type: 'test'
+  ...
+# Subtest: worker readiness requires every current release asset, not just root
+ok 10 - worker readiness requires every current release asset, not just root
+  ---
+  duration_ms: 7.650254
+  type: 'test'
+  ...
+# (node:6563) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: CLI output strips ANSI without regex control characters; sensitive values withheld
+ok 11 - CLI output strips ANSI without regex control characters; sensitive values withheld
+  ---
+  duration_ms: 2.535716
+  type: 'test'
+  ...
+# Subtest: effective runtime port is authoritative; unset requested address and null exposed port are safe
+ok 12 - effective runtime port is authoritative; unset requested address and null exposed port are safe
+  ---
+  duration_ms: 1.40271
+  type: 'test'
+  ...
+# Subtest: wildcard IPv4, IPv6 or empty effective bindings are never accepted
+ok 13 - wildcard IPv4, IPv6 or empty effective bindings are never accepted
+  ---
+  duration_ms: 0.564351
+  type: 'test'
+  ...
+# Subtest: incorrect network identity, extra network, or missing effective mapping fail closed
+ok 14 - incorrect network identity, extra network, or missing effective mapping fail closed
+  ---
+  duration_ms: 0.554772
+  type: 'test'
+  ...
+# Subtest: port must be owned by named database and all containers must belong to isolated project
+ok 15 - port must be owned by named database and all containers must belong to isolated project
+  ---
+  duration_ms: 0.529525
+  type: 'test'
+  ...
+# (node:6564) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Local DevOps deploy requires explicit confirmation before invoking any command
+ok 16 - Local DevOps deploy requires explicit confirmation before invoking any command
+  ---
+  duration_ms: 174.687208
+  type: 'test'
+  ...
+# Subtest: Local DevOps deploy stops before install and deploy if strict audit fails
+ok 17 - Local DevOps deploy stops before install and deploy if strict audit fails
+  ---
+  duration_ms: 252.686503
+  type: 'test'
+  ...
+# Subtest: Local DevOps DB: success cleans isolated directory
+ok 18 - Local DevOps DB: success cleans isolated directory
+  ---
+  duration_ms: 812.336257
+  type: 'test'
+  ...
+# Subtest: Local DevOps DB: failed pgTAP still stops DB and preserves primary error
+ok 19 - Local DevOps DB: failed pgTAP still stops DB and preserves primary error
+  ---
+  duration_ms: 676.146521
+  type: 'test'
+  ...
+# Subtest: Local DevOps DB: failed cleanup remains a failed gate
+ok 20 - Local DevOps DB: failed cleanup remains a failed gate
+  ---
+  duration_ms: 556.551427
+  type: 'test'
+  ...
+# Subtest: Local DevOps DB: combined failure reports both errors without masking pgTAP
+ok 21 - Local DevOps DB: combined failure reports both errors without masking pgTAP
+  ---
+  duration_ms: 553.121098
+  type: 'test'
+  ...
+# Subtest: Local DevOps DB: failed start cleans partial project and never runs pgTAP
+ok 22 - Local DevOps DB: failed start cleans partial project and never runs pgTAP
+  ---
+  duration_ms: 386.046024
+  type: 'test'
+  ...
+# Subtest: Local DevOps DB: unsafe published ports block pgTAP and clean project
+ok 23 - Local DevOps DB: unsafe published ports block pgTAP and clean project
+  ---
+  duration_ms: 747.38395
+  type: 'test'
+  ...
+# Subtest: Local DevOps DB: empty pgTAP result cannot pass the gate
+ok 24 - Local DevOps DB: empty pgTAP result cannot pass the gate
+  ---
+  duration_ms: 643.420203
+  type: 'test'
+  ...
+# Subtest: Local DevOps DB: CLI bypass of guarded creation cannot pass
+ok 25 - Local DevOps DB: CLI bypass of guarded creation cannot pass
+  ---
+  duration_ms: 432.901952
+  type: 'test'
+  ...
+# (node:6602) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Docker create explicitly rewrites empty, IPv4 wildcard, IPv6 wildcard and public address
+ok 26 - Docker create explicitly rewrites empty, IPv4 wildcard, IPv6 wildcard and public address
+  ---
+  duration_ms: 1.772594
+  type: 'test'
+  ...
+# Subtest: Docker create rejects host networking, joined namespaces, privilege and automatic port publication
+ok 27 - Docker create rejects host networking, joined namespaces, privilege and automatic port publication
+  ---
+  duration_ms: 1.116318
+  type: 'test'
+  ...
+# Subtest: Docker create rejects malformed and ambiguous host ports without forwarding
+ok 28 - Docker create rejects malformed and ambiguous host ports without forwarding
+  ---
+  duration_ms: 0.427204
+  type: 'test'
+  ...
+# Subtest: Docker create accepts containers without published ports and normalizes alternate HostIP casing
+ok 29 - Docker create accepts containers without published ports and normalizes alternate HostIP casing
+  ---
+  duration_ms: 1.203711
+  type: 'test'
+  ...
+# Subtest: private Unix transport forwards safe creation, rejects start override and never sends unsafe create to daemon
+ok 30 - private Unix transport forwards safe creation, rejects start override and never sends unsafe create to daemon
+  ---
+  duration_ms: 50.946714
+  type: 'test'
+  ...
+# (node:6612) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"level":"warn","event":"security_denied","requestId":"e1483473-715b-4cc6-9018-4765cd9ffc43","route":"/api/me","stage":"routing","status":401}
+# {"level":"warn","event":"security_denied","requestId":"a4ef9e75-74dd-4949-9d68-d95bce86147d","route":"/api/me","stage":"routing","status":403}
+# {"level":"warn","event":"security_denied","requestId":"d9d2c41c-8d09-4e76-b421-3a210f2482fe","route":"/api/me","stage":"validation","status":401}
+# {"level":"error","event":"upstream_failure","kind":"Error","requestId":"79f8ab79-049b-4bff-8a55-8a9ba1b0c03e","route":"/api/me","stage":"auth","status":503}
+# Subtest: variant allowlist
+ok 31 - variant allowlist
+  ---
+  duration_ms: 4.009938
+  type: 'test'
+  ...
+# Subtest: preference defaults and sanitation
+ok 32 - preference defaults and sanitation
+  ---
+  duration_ms: 0.377618
+  type: 'test'
+  ...
+# Subtest: profile validation and no mass assignment
+ok 33 - profile validation and no mass assignment
+  ---
+  duration_ms: 3.774299
+  type: 'test'
+  ...
+# Subtest: reject secret and non-HTTPS configuration
+ok 34 - reject secret and non-HTTPS configuration
+  ---
+  duration_ms: 0.624184
+  type: 'test'
+  ...
+# Subtest: legacy anon JWT role only
+ok 35 - legacy anon JWT role only
+  ---
+  duration_ms: 0.843594
+  type: 'test'
+  ...
+# Subtest: liveness truthful without service configuration
+ok 36 - liveness truthful without service configuration
+  ---
+  duration_ms: 52.528742
+  type: 'test'
+  ...
+# Subtest: config allowlist does not expose arbitrary env secrets
+ok 37 - config allowlist does not expose arbitrary env secrets
+  ---
+  duration_ms: 1.371115
+  type: 'test'
+  ...
+# Subtest: HTTP routing and methods
+ok 38 - HTTP routing and methods
+  ---
+  duration_ms: 2.123836
+  type: 'test'
+  ...
+# Subtest: protected route requires token and configuration
+ok 39 - protected route requires token and configuration
+  ---
+  duration_ms: 1.974352
+  type: 'test'
+  ...
+# Subtest: cross-origin request rejected
+ok 40 - cross-origin request rejected
+  ---
+  duration_ms: 1.546071
+  type: 'test'
+  ...
+# Subtest: invalid session rejected by upstream identity provider
+ok 41 - invalid session rejected by upstream identity provider
+  ---
+  duration_ms: 3.626771
+  type: 'test'
+  ...
+# Subtest: authenticated profile retrieved with caller token and owner filter
+ok 42 - authenticated profile retrieved with caller token and owner filter
+  ---
+  duration_ms: 2.767452
+  type: 'test'
+  ...
+# Subtest: profile update uses verified identity and valid patch
+ok 43 - profile update uses verified identity and valid patch
+  ---
+  duration_ms: 2.255437
+  type: 'test'
+  ...
+# Subtest: invalid patch, content type and size denied
+ok 44 - invalid patch, content type and size denied
+  ---
+  duration_ms: 6.304184
+  type: 'test'
+  ...
+# Subtest: upstream outage returns a non-sensitive failure
+ok 45 - upstream outage returns a non-sensitive failure
+  ---
+  duration_ms: 2.447717
+  type: 'test'
+  ...
+# Subtest: FCM worker config injection only includes public config
+ok 46 - FCM worker config injection only includes public config
+  ---
+  duration_ms: 2.337635
+  type: 'test'
+  ...
+# Subtest: public source URL is restricted to HTTPS GitHub repositories
+ok 47 - public source URL is restricted to HTTPS GitHub repositories
+  ---
+  duration_ms: 0.361101
+  type: 'test'
+  ...
+# Subtest: all forbidden C0, DEL and bidi control codepoints rejected
+ok 48 - all forbidden C0, DEL and bidi control codepoints rejected
+  ---
+  duration_ms: 3.36758
+  type: 'test'
+  ...
+# Subtest: Unicode display name max length remains codepoint based
+ok 49 - Unicode display name max length remains codepoint based
+  ---
+  duration_ms: 0.1255
+  type: 'test'
+  ...
+# Subtest: release version matches corrective P0
+ok 50 - release version matches corrective P0
+  ---
+  duration_ms: 0.508993
+  type: 'test'
+  ...
+# (node:6654) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Arabic and English dictionaries have identical keys and no empty values
+ok 51 - Arabic and English dictionaries have identical keys and no empty values
+  ---
+  duration_ms: 2.400992
+  type: 'test'
+  ...
+# Subtest: all 12 new diagnostics keys have Arabic translations
+ok 52 - all 12 new diagnostics keys have Arabic translations
+  ---
+  duration_ms: 0.332621
+  type: 'test'
+  ...
+# Subtest: offline e2e waits for resolved boolean rather than async waitForFunction
+ok 53 - offline e2e waits for resolved boolean rather than async waitForFunction
+  ---
+  duration_ms: 0.772868
+  type: 'test'
+  ...
+# (node:6682) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: minimatch override and candidate lock retain the corrected version
+ok 54 - minimatch override and candidate lock retain the corrected version
+  ---
+  duration_ms: 3.81204
+  type: 'test'
+  ...
+# Subtest: historical audit remains failed and separate from the current candidate
+ok 55 - historical audit remains failed and separate from the current candidate
+  ---
+  duration_ms: 0.938726
+  type: 'test'
+  ...
+# (node:6694) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: QA redirect fixture is INFO and still returns 503; no token or exception text
+ok 56 - QA redirect fixture is INFO and still returns 503; no token or exception text
+  ---
+  duration_ms: 39.284248
+  type: 'test'
+  ...
+# Subtest: same token in staging and ordinary QA TypeError remain ERROR
+ok 57 - same token in staging and ordinary QA TypeError remain ERROR
+  ---
+  duration_ms: 1.781035
+  type: 'test'
+  ...
+# Subtest: timeouts are WARN, unknown exception names are redacted
+ok 58 - timeouts are WARN, unknown exception names are redacted
+  ---
+  duration_ms: 1.738425
+  type: 'test'
+  ...
+# Subtest: unauthenticated access logs safe security denial and remains 401
+ok 59 - unauthenticated access logs safe security denial and remains 401
+  ---
+  duration_ms: 0.694679
+  type: 'test'
+  ...
+# Subtest: release configuration retains confirmed fixes and does not expose cloud keys
+ok 60 - release configuration retains confirmed fixes and does not expose cloud keys
+  ---
+  duration_ms: 1.161621
+  type: 'test'
+  ...
+# (node:6725) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: runtime policy rejects previous Node and pre-security-patch Node 24
+ok 61 - runtime policy rejects previous Node and pre-security-patch Node 24
+  ---
+  duration_ms: 1.528361
+  type: 'test'
+  ...
+# Subtest: runtime policy accepts approved Node 24 series
+ok 62 - runtime policy accepts approved Node 24 series
+  ---
+  duration_ms: 0.284865
+  type: 'test'
+  ...
+# Subtest: runtime and setup configuration are synchronized
+ok 63 - runtime and setup configuration are synchronized
+  ---
+  duration_ms: 1.940092
+  type: 'test'
+  ...
+# (node:6750) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: audit permits valid nonempty clean graph
+ok 64 - audit permits valid nonempty clean graph
+  ---
+  duration_ms: 0.970086
+  type: 'test'
+  ...
+# Subtest: audit rejects low and higher severity findings
+ok 65 - audit rejects low and higher severity findings
+  ---
+  duration_ms: 0.245491
+  type: 'test'
+  ...
+# Subtest: audit rejects missing, empty, invalid or inconsistent report
+ok 66 - audit rejects missing, empty, invalid or inconsistent report
+  ---
+  duration_ms: 0.346054
+  type: 'test'
+  ...
+# Subtest: original audit baseline has 84 distinct advisories and 98 reported instances
+ok 67 - original audit baseline has 84 distinct advisories and 98 reported instances
+  ---
+  duration_ms: 6.309079
+  type: 'test'
+  ...
+1..67
+# tests 67
+# suites 0
+# pass 67
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5515.441857

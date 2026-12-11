@@ -7,6 +7,7 @@ await build({entryPoints:['apps/web/src/fcm-sw.ts'],bundle:true,minify:true,form
 async function walk(dir,prefix=''){const result=[];for(const e of await readdir(dir,{withFileTypes:true})){if(e.isDirectory())result.push(...await walk(join(dir,e.name),prefix+e.name+'/'));else result.push(prefix+e.name);}return result;}
 const files=(await walk(root)).filter(x=>!['sw.js','fcm-bundle.js','_headers'].includes(x)&&!x.endsWith('.map')).sort();
 const h=createHash('sha256');for(const f of files){h.update(f);h.update(await readFile(join(root,f)));}
-const config=`const CACHE='naqlachess64-shell-${h.digest('hex').slice(0,16)}';\nconst PRECACHE=${JSON.stringify(files.map(x=>'/'+x))};\n`;
-await writeFile(join(root,'sw.js'),config+await readFile('scripts/sw-runtime.js','utf8'));
+const runtime=await readFile('scripts/sw-runtime.js','utf8');h.update(runtime);
+const config=`const CACHE='naqlachess64-shell-${h.digest('hex').slice(0,16)}';\nconst PRECACHE=${JSON.stringify(files.map(x=>x==='index.html'?'/':'/'+x))};\n`;
+await writeFile(join(root,'sw.js'),config+runtime);
 console.log(`PWA: ${files.length} files precached.`);

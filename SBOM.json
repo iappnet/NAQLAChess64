@@ -1,12 +1,12 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "version": 3,
+  "version": 1,
   "metadata": {
     "component": {
       "type": "application",
       "name": "naqlachess64",
-      "version": "0.1.3",
+      "version": "0.1.11",
       "licenses": [
         {
           "license": {
@@ -18,7 +18,7 @@
     "properties": [
       {
         "name": "naqlachess64:inventory-status",
-        "value": "lockfile-derived candidate; not installed or live audited; run pnpm sbom after audited frozen install"
+        "value": "Derived from user-installed v0.1.6 SBOM (548 components); lockfile identical; fresh installed scan and live audit pending"
       }
     ]
   },
@@ -277,20 +277,6 @@
     },
     {
       "type": "library",
-      "name": "@esbuild/android-arm64",
-      "version": "0.25.5",
-      "purl": "pkg:npm/%40esbuild/android-arm64@0.25.5",
-      "bom-ref": "pkg:npm/%40esbuild/android-arm64@0.25.5"
-    },
-    {
-      "type": "library",
-      "name": "@esbuild/android-arm64",
-      "version": "0.28.2",
-      "purl": "pkg:npm/%40esbuild/android-arm64@0.28.2",
-      "bom-ref": "pkg:npm/%40esbuild/android-arm64@0.28.2"
-    },
-    {
-      "type": "library",
       "name": "@esbuild/android-arm",
       "version": "0.25.5",
       "purl": "pkg:npm/%40esbuild/android-arm@0.25.5",
@@ -302,6 +288,20 @@
       "version": "0.28.2",
       "purl": "pkg:npm/%40esbuild/android-arm@0.28.2",
       "bom-ref": "pkg:npm/%40esbuild/android-arm@0.28.2"
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/android-arm64",
+      "version": "0.25.5",
+      "purl": "pkg:npm/%40esbuild/android-arm64@0.25.5",
+      "bom-ref": "pkg:npm/%40esbuild/android-arm64@0.25.5"
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/android-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/android-arm64@0.28.2",
+      "bom-ref": "pkg:npm/%40esbuild/android-arm64@0.28.2"
     },
     {
       "type": "library",
@@ -375,20 +375,6 @@
     },
     {
       "type": "library",
-      "name": "@esbuild/linux-arm64",
-      "version": "0.25.5",
-      "purl": "pkg:npm/%40esbuild/linux-arm64@0.25.5",
-      "bom-ref": "pkg:npm/%40esbuild/linux-arm64@0.25.5"
-    },
-    {
-      "type": "library",
-      "name": "@esbuild/linux-arm64",
-      "version": "0.28.2",
-      "purl": "pkg:npm/%40esbuild/linux-arm64@0.28.2",
-      "bom-ref": "pkg:npm/%40esbuild/linux-arm64@0.28.2"
-    },
-    {
-      "type": "library",
       "name": "@esbuild/linux-arm",
       "version": "0.25.5",
       "purl": "pkg:npm/%40esbuild/linux-arm@0.25.5",
@@ -400,6 +386,20 @@
       "version": "0.28.2",
       "purl": "pkg:npm/%40esbuild/linux-arm@0.28.2",
       "bom-ref": "pkg:npm/%40esbuild/linux-arm@0.28.2"
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/linux-arm64",
+      "version": "0.25.5",
+      "purl": "pkg:npm/%40esbuild/linux-arm64@0.25.5",
+      "bom-ref": "pkg:npm/%40esbuild/linux-arm64@0.25.5"
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/linux-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-arm64@0.28.2",
+      "bom-ref": "pkg:npm/%40esbuild/linux-arm64@0.28.2"
     },
     {
       "type": "library",
@@ -1082,17 +1082,17 @@
     },
     {
       "type": "library",
-      "name": "@img/sharp-libvips-linux-arm64",
-      "version": "1.3.4",
-      "purl": "pkg:npm/%40img/sharp-libvips-linux-arm64@1.3.4",
-      "bom-ref": "pkg:npm/%40img/sharp-libvips-linux-arm64@1.3.4"
-    },
-    {
-      "type": "library",
       "name": "@img/sharp-libvips-linux-arm",
       "version": "1.3.4",
       "purl": "pkg:npm/%40img/sharp-libvips-linux-arm@1.3.4",
       "bom-ref": "pkg:npm/%40img/sharp-libvips-linux-arm@1.3.4"
+    },
+    {
+      "type": "library",
+      "name": "@img/sharp-libvips-linux-arm64",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40img/sharp-libvips-linux-arm64@1.3.4",
+      "bom-ref": "pkg:npm/%40img/sharp-libvips-linux-arm64@1.3.4"
     },
     {
       "type": "library",
@@ -1138,17 +1138,17 @@
     },
     {
       "type": "library",
-      "name": "@img/sharp-linux-arm64",
-      "version": "0.35.5",
-      "purl": "pkg:npm/%40img/sharp-linux-arm64@0.35.5",
-      "bom-ref": "pkg:npm/%40img/sharp-linux-arm64@0.35.5"
-    },
-    {
-      "type": "library",
       "name": "@img/sharp-linux-arm",
       "version": "0.35.5",
       "purl": "pkg:npm/%40img/sharp-linux-arm@0.35.5",
       "bom-ref": "pkg:npm/%40img/sharp-linux-arm@0.35.5"
+    },
+    {
+      "type": "library",
+      "name": "@img/sharp-linux-arm64",
+      "version": "0.35.5",
+      "purl": "pkg:npm/%40img/sharp-linux-arm64@0.35.5",
+      "bom-ref": "pkg:npm/%40img/sharp-linux-arm64@0.35.5"
     },
     {
       "type": "library",

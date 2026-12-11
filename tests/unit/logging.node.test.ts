@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {handle} from '../../apps/api/src/index.ts';
+import type {LogRecord} from '../../apps/api/src/logging.ts';
+import {readFileSync} from 'node:fs';
+const env={APP_ENV:'qa',SUPABASE_URL:'http://127.0.0.1:8790',SUPABASE_PUBLISHABLE_KEY:'sb_publishable_qa_fixture'};
+const req=(token='redirect_fixture_token')=>new Request('https://test.invalid/api/me?secret=hidden',{headers:{Authorization:'Bearer '+token}});
+const rejected=async()=>{throw new TypeError('secret exception message');};
+test('QA redirect fixture is INFO and still returns 503; no token or exception text',async()=>{const logs:LogRecord[]=[];const r=await handle(req(),env,rejected,x=>logs.push(x));assert.equal(r.status,503);assert.equal(logs[0].level,'info');assert.equal(logs[0].event,'expected_qa_rejection');assert.equal(logs[0].requestId,r.headers.get('X-Request-ID'));assert.doesNotMatch(JSON.stringify(logs),/secret|hidden|fixture_token/);});
+test('same token in staging and ordinary QA TypeError remain ERROR',async()=>{for(const [e,t] of [[{...env,APP_ENV:'staging'},'redirect_fixture_token'],[env,'ordinary_fixture_token']] as const){const logs:LogRecord[]=[];assert.equal((await handle(req(t),e,rejected,x=>logs.push(x))).status,503);assert.equal(logs[0].level,'error');assert.equal(logs[0].event,'upstream_failure');}});
+test('timeouts are WARN, unknown exception names are redacted',async()=>{for(const [err,level] of [[new DOMException('secret','TimeoutError'),'warn'],[Object.assign(new Error('secret'),{name:'private-value'}),'error']] as const){const logs:LogRecord[]=[];await handle(req('ordinary_fixture_token'),env,async()=>{throw err;},x=>logs.push(x));assert.equal(logs[0].level,level);assert.doesNotMatch(JSON.stringify(logs),/secret|private-value/);}});
+test('unauthenticated access logs safe security denial and remains 401',async()=>{const logs:LogRecord[]=[];const r=await handle(new Request('https://test.invalid/api/me'),env,fetch,x=>logs.push(x));assert.equal(r.status,401);assert.equal(logs[0].event,'security_denied');assert.equal(logs[0].status,401);});
+test('release configuration retains confirmed fixes and does not expose cloud keys',()=>{const read=(p:string)=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');const c=JSON.parse(read('wrangler.jsonc'));assert.equal(c.env.staging.vars.SOURCE_URL,'https://github.com/iappnet/NAQLAChess64');assert.ok(c.compatibility_flags.includes('fetch_redirect_error'));assert.match(read('eslint.config.mjs'),/\.wrangler\/\*\*/);assert.match(read('supabase/config.toml'),/^\[local_smtp\]$/m);assert.doesNotMatch(read('supabase/config.toml'),/^\[inbucket\]$/m);});

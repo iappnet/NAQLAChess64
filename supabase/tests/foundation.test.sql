@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(9);
+select plan(13);
 insert into auth.users(id, aud, role, email, is_anonymous) values
 ('11111111-1111-4111-8111-111111111111','authenticated','authenticated','p0-test-a@example.invalid',false),
 ('22222222-2222-4222-8222-222222222222','authenticated','authenticated','p0-test-b@example.invalid',true);
@@ -14,6 +14,12 @@ select is((select display_name from public.profiles),'Test player','update persi
 select is_empty($$update public.profiles set display_name='bad' where id='22222222-2222-4222-8222-222222222222' returning id$$,'cross-user update blocked');
 select throws_ok($$update public.profiles set locale='xx'$$,'23514',null,'locale constraint');
 select throws_ok($$update public.profiles set id='33333333-3333-4333-8333-333333333333'$$,'42501',null,'id immutable');
+select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',true);
+select set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated","is_anonymous":true}',true);
+select is((select count(*) from public.profiles),1::bigint,'second account sees only own row');
+select is_empty($$select id from public.profiles where id='11111111-1111-4111-8111-111111111111'$$,'second account cannot read first');
+select is_empty($$update public.profiles set display_name='bad' where id='11111111-1111-4111-8111-111111111111' returning id$$,'second account cannot edit first');
+select lives_ok($$update public.profiles set display_name='Second account' where id='22222222-2222-4222-8222-222222222222'$$,'second account can edit own');
 reset role;
 set local role anon;
 select throws_ok($$select * from public.profiles$$,'42501',null,'unauthenticated read denied');
