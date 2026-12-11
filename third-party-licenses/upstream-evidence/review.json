@@ -1,0 +1,1406 @@
+{
+  "release": "0.1.11",
+  "lockSha256": "21b486e886f46a1eb5e83c632c7ff93111c8aee0dbdde818ef7357d1443ee6ec",
+  "originalItems": 67,
+  "evidenceFound": 53,
+  "unresolved": 14,
+  "scope": "Evidence only. Verify source identity, copyright, NOTICE and actual redistributed components; no legal auto-approval.",
+  "results": [
+    {
+      "package": "@cloudflare/kv-asset-handler@0.5.1",
+      "license": "MIT OR Apache-2.0",
+      "documents": [],
+      "status": "UNRESOLVED",
+      "notes": [
+        "No verified-format GitHub repository and exact gitHead in registry metadata; manual upstream review needed"
+      ],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40cloudflare%2Fkv-asset-handler/0.5.1",
+        "license": "MIT OR Apache-2.0",
+        "repository": "git+https://github.com/cloudflare/workers-sdk.git",
+        "directory": "packages/kv-asset-handler",
+        "gitHead": null,
+        "integrity": "sha512-48OysfSW3MkQY1XjkhkpPkgrEkOvgfoyHzA2eyX5wpzFpijC02uWigv3hkNdJdT3C7ybW/U17yYHXeR68pLeww=="
+      }
+    },
+    {
+      "package": "@cloudflare/unenv-preset@2.16.2",
+      "license": "MIT OR Apache-2.0",
+      "documents": [],
+      "status": "UNRESOLVED",
+      "notes": [
+        "No verified-format GitHub repository and exact gitHead in registry metadata; manual upstream review needed"
+      ],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40cloudflare%2Funenv-preset/2.16.2",
+        "license": "MIT OR Apache-2.0",
+        "repository": "git+https://github.com/cloudflare/workers-sdk.git",
+        "directory": "packages/unenv-preset",
+        "gitHead": null,
+        "integrity": "sha512-JBP1+Z7ZSNG/d4mRP+y8VC5dka3tZVMLEZRvS+rzQ4DGV1EoxRFQckcJTTkXbHSQiTj0DtNI01Zwb/V2fX0mvQ=="
+      }
+    },
+    {
+      "package": "@cloudflare/workerd-darwin-arm64@1.20261207.1",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40cloudflare%2Fworkerd-darwin-arm64/1.20261207.1",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/cloudflare/workerd.git",
+        "directory": null,
+        "gitHead": "39a8328857fc2ae9eee64e9f8301861d4098cab8",
+        "integrity": "sha512-cq+QaA2PwSBqY9EKo64Bol0L7pph5+qZb1vA4i/piMjRHZ02ZoQ0Xyg/Ta4cLvUkuuYeRHzrTfMiYIWgjU14RQ=="
+      }
+    },
+    {
+      "package": "@cloudflare/workers-types@5.20261207.1",
+      "license": "MIT OR Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40cloudflare%2Fworkers-types/5.20261207.1",
+        "license": "MIT OR Apache-2.0",
+        "repository": "git+https://github.com/cloudflare/workerd.git",
+        "directory": null,
+        "gitHead": "39a8328857fc2ae9eee64e9f8301861d4098cab8",
+        "integrity": "sha512-VTDKl/dJDuNCBNEu95D1CPEV+y69Ak3lFw2xdgVyv29zHjGPYJrPbVN0fKqtPx6rUUjOhWVcOOZhN9ieixLq3Q=="
+      }
+    },
+    {
+      "package": "@cloudflare/workers-utils@0.63.0",
+      "license": "MIT OR Apache-2.0",
+      "documents": [],
+      "status": "UNRESOLVED",
+      "notes": [
+        "No verified-format GitHub repository and exact gitHead in registry metadata; manual upstream review needed"
+      ],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40cloudflare%2Fworkers-utils/0.63.0",
+        "license": "MIT OR Apache-2.0",
+        "repository": "git+https://github.com/cloudflare/workers-sdk.git",
+        "directory": "packages/workers-utils",
+        "gitHead": null,
+        "integrity": "sha512-sPT0MuY5H/8Vl+YUbmxYml3MYD2aIDTe5joN9koXbyiB/CQ956JtSgEPwbE8yTkci9DWBv3uB5CDPopNLZIQsw=="
+      }
+    },
+    {
+      "package": "@esbuild/darwin-arm64@0.25.5",
+      "license": "MIT",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE.md",
+          "file": "upstream--LICENSE.md",
+          "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40esbuild%2Fdarwin-arm64/0.25.5",
+        "license": "MIT",
+        "repository": "git+https://github.com/evanw/esbuild.git",
+        "directory": null,
+        "gitHead": "ea453bf687c8e5cf3c5f11aae372c5ca33be0c98",
+        "integrity": "sha512-GtaBgammVvdF7aPIgH2jxMDdivezgFu6iKpmT+48+F8Hhg5J/sfnDieg0aeG/jfSvkYQU2/pceFPDKlqZzwnfQ=="
+      }
+    },
+    {
+      "package": "@esbuild/darwin-arm64@0.28.2",
+      "license": "MIT",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE.md",
+          "file": "upstream--LICENSE.md",
+          "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40esbuild%2Fdarwin-arm64/0.28.2",
+        "license": "MIT",
+        "repository": "git+https://github.com/evanw/esbuild.git",
+        "directory": null,
+        "gitHead": "609683d892977362a0f99026cb74b96263d728a9",
+        "integrity": "sha512-n4KqkOQrraxHJcgjM1RvwbigfQKIKJVpM7xp+KsxiyUSrRdIXnt73VhrPAx0fV44hgfmIVKjxMN9J1t5jySVkw=="
+      }
+    },
+    {
+      "package": "@firebase/ai@3.2.0",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fai/3.2.0",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/ai",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-PPLVFRpyHi0Iow5a8BO8s1QI94tBKGQyL9jUG/Z+m/nrtdwyKLM1F+rTh00CI+MFsMw6gjf87ca8Q6FKwKFQJg=="
+      }
+    },
+    {
+      "package": "@firebase/analytics-compat@0.2.33",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fanalytics-compat/0.2.33",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/analytics-compat",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-gixGR0fDBH+PA7D4iPqhQvGhx5EflyPXpAwyQNeOhhyh3GHa5YpDYY/s2In7l0OqWkBDZnkCbnckL6kqHyZnSg=="
+      }
+    },
+    {
+      "package": "@firebase/analytics-types@0.8.5",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fanalytics-types/0.8.5",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/analytics-types",
+        "gitHead": "6cde0c0230b4c1da01d4a058333daa7663322fd1",
+        "integrity": "sha512-kdnooE7Bis2jEnsqcerRwn/UQpH5D3uvHpku7OdUM9TJN3omlu6iYtbyAQ6XkAJRgJtO0aNf9OOkW8J6D59oCA=="
+      }
+    },
+    {
+      "package": "@firebase/analytics@0.10.27",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fanalytics/0.10.27",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/analytics",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-RTglABwfhWoa6smZiDgjioDi5G+D7QfGU6/PMaU8BdFt6VeRMETpdJK2VluKeZwdQBU1WWgWlGWEpZHV2I369Q=="
+      }
+    },
+    {
+      "package": "@firebase/app-check-compat@0.5.0",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fapp-check-compat/0.5.0",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/app-check",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-OxIuBqn9FOMvxKlbCsi3zsW6XQWi5MlAPWRz/OYKur+fh89G+jXpDzj2EOtFVBJEIQolL2PnF9QrzPurjGDq/g=="
+      }
+    },
+    {
+      "package": "@firebase/app-check-interop-types@0.3.6",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fapp-check-interop-types/0.3.6",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/app-check-interop-types",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-XH0ap2SWWUivxMhy4s3yPWpu5q+6qHwo2cAMET8WkUSYM6cmqIGTkE7OvKt5xVswTdtROF3MkvDSCciJZ5BvJQ=="
+      }
+    },
+    {
+      "package": "@firebase/app-check-types@0.6.0",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fapp-check-types/0.6.0",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/app-check-types",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-67be9hV1W1Tc4av/tPSNwk9IX22sVsnOfJLQnZu08vz41vRHVKlatAgmB6q8XiuDzOBTCxHthY2RZjkI1DLjeg=="
+      }
+    },
+    {
+      "package": "@firebase/app-check@0.14.0",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fapp-check/0.14.0",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/app-check",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-gidCtpXxMlkNy/VSTzDpL8+fDD5OW/xT+41OV05EDl0zZeEThS0HOq2tXc7umY4hp9GhXeWZfGaLIJmUu3jiog=="
+      }
+    },
+    {
+      "package": "@firebase/app-compat@0.5.24",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fapp-compat/0.5.24",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/app-compat",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-0RtW6DmLQ+ICYG0t4wt3xhodDoYXwJmaAVfrvBW6p77I3PAemB+64zQxxpm1eG8BgE+CW6L4nYGTxNfeF3hIEQ=="
+      }
+    },
+    {
+      "package": "@firebase/app-types@0.9.6",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fapp-types/0.9.6",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/app-types",
+        "gitHead": "6cde0c0230b4c1da01d4a058333daa7663322fd1",
+        "integrity": "sha512-yPLahy7Esfu2w/yme3msVK4xTkDXQqq6szfQn8yVOQpCKiT5GVFjqNpLbuz6NkX0WuTwUidkmPewW3r4xkvpeg=="
+      }
+    },
+    {
+      "package": "@firebase/app@0.16.8",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fapp/0.16.8",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/app",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-S2FpkaySmG+sUTJ93c8GwySfUOKSLaHJVuQokWHoZmH3qrQQKvWk3A3lYfKu7ytpBbsppNB/+WbJDzOvaoGKlA=="
+      }
+    },
+    {
+      "package": "@firebase/auth-compat@0.6.17",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fauth-compat/0.6.17",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/auth-compat",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-0fxZi+smUYFdjPwl4dX0x7HfASMhClYJGZ6H3lzArmtGk0eUCUDJJDMAI8UREd+5rbXPX1bdOW6bKm+/CdLYGA=="
+      }
+    },
+    {
+      "package": "@firebase/auth-interop-types@0.2.6",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fauth-interop-types/0.2.6",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/auth-types",
+        "gitHead": "6cde0c0230b4c1da01d4a058333daa7663322fd1",
+        "integrity": "sha512-FgwZqDrBqgK0BHI70QTv1v/5wmuDF9f8fsJFvKSxoRlK2PPfSQtZAk2jhXu4pe9BZzFi/e4UYusU/bEQHdf6Qg=="
+      }
+    },
+    {
+      "package": "@firebase/auth-types@0.13.2",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fauth-types/0.13.2",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/auth-types",
+        "gitHead": "6cde0c0230b4c1da01d4a058333daa7663322fd1",
+        "integrity": "sha512-OU+miuoSxIWYN7GT291d2ylVJBL3k/OePo7/JDSoQtkFQoEiGBc4AHuMjj/seqFIsHrqnjrAfRCk4pfufoJolQ=="
+      }
+    },
+    {
+      "package": "@firebase/auth@1.13.12",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fauth/1.13.12",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/auth",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-2s7LplM5LShicsE1F1YanJoZnFO5uAtFeIdbKOl16RdCOS1QQFmSUKVtY1m5y9eKhxiLY/YKAZ7BJJg0VLEYsQ=="
+      }
+    },
+    {
+      "package": "@firebase/component@0.7.6",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fcomponent/0.7.6",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/component",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-M9+ay4ux2loCZdhZtzTiQZCuP3TSfJRQ4jBKRUj5iPZyJj7Rxch/9PL2DijRV8142Ma8fpdo7tu0Bh1IGtDi5w=="
+      }
+    },
+    {
+      "package": "@firebase/crashlytics@0.2.1",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fcrashlytics/0.2.1",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/crashlytics",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-S7XU53L5KmeKx2wJOngWhfmIUMt8AdNdxBYIo1ag5tZBHt2bA3Ml3xlacqZ4r9HaRsU6X2dO+dLHEl/fTcnvzg=="
+      }
+    },
+    {
+      "package": "@firebase/data-connect@0.7.5",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fdata-connect/0.7.5",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/data-connect",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-YLUGiUqqAcW8IXv2Q3mPmeGBKVwY4pn1StGwyGPJbuRdPG03aYTf+EVsbB7pUkYf1w46sfQuvEmfyIFfHf6ZXg=="
+      }
+    },
+    {
+      "package": "@firebase/database-compat@2.1.9",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fdatabase-compat/2.1.9",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/database-compat",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-BMLyRFVS0lqMEQm4fvH5sPzD7QvmrRfp/QoK0+V6mw75HG5JXA4PMpTmeOn0V2TKFiv1nVNU5IO6MJPU86Ph+A=="
+      }
+    },
+    {
+      "package": "@firebase/database-types@1.0.23",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fdatabase-types/1.0.23",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/database-types",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-+nSXjrjM7nGvixjfv6nlXDd2El0UC1HVb86TO3rOzVGk/BV/qyfsrBKLZlMfa0q/W1/RIGK0VDStcf/jZ7XpRg=="
+      }
+    },
+    {
+      "package": "@firebase/database@1.1.7",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fdatabase/1.1.7",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/database",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-5NDqCxRUxh39hsL90+vqI3vJJWQtV/jrkoulaKybvuh9Hc91RMMUyZ1EWaHH6oSGOSoXTj4BK3AzbiRevheTeA=="
+      }
+    },
+    {
+      "package": "@firebase/firestore-compat@0.4.19",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Ffirestore-compat/0.4.19",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/firestore-compat",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-wjFbpKYHOvFVh62pXh1GpPKDx+LTZabHQqcxKJY3+gC+t53eJXP2FdJYXJAAoPyxPD8AZHaYPXVFBw350VwZVg=="
+      }
+    },
+    {
+      "package": "@firebase/firestore-types@3.0.5",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Ffirestore-types/3.0.5",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/firestore-types",
+        "gitHead": "6cde0c0230b4c1da01d4a058333daa7663322fd1",
+        "integrity": "sha512-dbdMAQkMd5dwWc48eupz/Y6/E9ruat3+gY5lhVKscvvT/HnDBEEMzJW38zdKhgdnglZHGk2vUsJMOHAphMHGMA=="
+      }
+    },
+    {
+      "package": "@firebase/firestore@4.21.0",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Ffirestore/4.21.0",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/firestore",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-2TxqkBA//xFACRZhFkq86E91IgzAwh8VXRYrlbeMT05f7xsaNxojVbmwNZZa1FsSq+rQGInAUfFZIyS5oCUAFA=="
+      }
+    },
+    {
+      "package": "@firebase/functions-compat@0.5.1",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Ffunctions-compat/0.5.1",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/functions-compat",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-jdV8MupxUt77VGwN6OiOboZx50u7NrjJRFXv32jNJnr2ZEiwOT5sHJcwWf4Y6Pe0aHwlYnXOts7ri3PyrYV0GQ=="
+      }
+    },
+    {
+      "package": "@firebase/functions-types@0.6.5",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Ffunctions-types/0.6.5",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/functions-types",
+        "gitHead": "6cde0c0230b4c1da01d4a058333daa7663322fd1",
+        "integrity": "sha512-Zc0pURjthHXzSj54ZivCkzKDSV1r/wIpnmHdhq82q2yFFPVoncG/ZJjnVMiANvQfeww/QnElhzODpfwUucVwdA=="
+      }
+    },
+    {
+      "package": "@firebase/functions@0.15.0",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Ffunctions/0.15.0",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/functions",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-5dPAoVUxn0GuSWeGhi2E7yLJk5kcE+GgZcXB25jH9tQRYkX9LwliK2g0NqG4AzVFX+TwRPtcDv4taHDOiG8wzA=="
+      }
+    },
+    {
+      "package": "@firebase/installations-compat@0.2.25",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Finstallations-compat/0.2.25",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/installations-compat",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-WajrcjskfJH0Zx944fNHjdQOoiTPsYgs8RnaBATBtNoaxQrf3XDiHEg2T5RLirfCBH5n5XiCkZYZIfLKBuhDAw=="
+      }
+    },
+    {
+      "package": "@firebase/installations-types@0.5.5",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Finstallations-types/0.5.5",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/installations-types",
+        "gitHead": "6cde0c0230b4c1da01d4a058333daa7663322fd1",
+        "integrity": "sha512-e9UYcju3puDl1vdrcKIi5dExzHLameOT/Tc61Q48PYwxtsM1NzZh/ikGbdBQTsbRgg0EMZqdPr0/m5ODUBobrg=="
+      }
+    },
+    {
+      "package": "@firebase/installations@0.6.25",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Finstallations/0.6.25",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/installations",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-FY8+T2unLWEhyO3j9gdUV1/alEBjuN96jbl+KrgHXChGdgKtTdB9Imd14Ya+VXaZimi2H2gtR33fXVLPtl+UEg=="
+      }
+    },
+    {
+      "package": "@firebase/logger@0.5.2",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Flogger/0.5.2",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/logger",
+        "gitHead": "6cde0c0230b4c1da01d4a058333daa7663322fd1",
+        "integrity": "sha512-J2VO4NFTc0xQFrxV1B/lm5balicm9cwuX2acR9Yn41fN8KgUeQFo+VJV222IqW2FPSXKDu9uo5WdQFWf9TPbYg=="
+      }
+    },
+    {
+      "package": "@firebase/messaging-compat@0.2.31",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fmessaging-compat/0.2.31",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/messaging",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-JPVsBmIMFXxgD5sBPioPElfOG/YnVQTfyU2z9Gar66JMBKRf3JKMLbf5Jh3BR02bk2z6SFcHt0wkv7OML0hRJg=="
+      }
+    },
+    {
+      "package": "@firebase/messaging-interop-types@0.2.6",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fmessaging-interop-types/0.2.6",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/messaging-interop-types",
+        "gitHead": "6cde0c0230b4c1da01d4a058333daa7663322fd1",
+        "integrity": "sha512-MVzvkKe2V4H2dHu5oOxRfeKQcfTwWmCgnzsC4V1q3ixun5iiL8riCZ2qI35rDhCL4glPGiu0jHxDbpVNuTKfow=="
+      }
+    },
+    {
+      "package": "@firebase/messaging@0.13.4",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fmessaging/0.13.4",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/messaging",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-fRRdUoMl4+C/v1VH1XifdMXCGYWHf8uuUdjK4PTgRDhdc/kypfJS885zx46brZJhRjvdAMmQcJrFZSvf3cva4g=="
+      }
+    },
+    {
+      "package": "@firebase/performance-compat@0.2.28",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fperformance-compat/0.2.28",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/performance-compat",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-4c5v7iA4t674U4UJ9PMZvdd7ey9X2vTUnaCz6vDMjDsv+SFoz2jUlHI3RD9ySwcwsbe/mkoaWxz3iUSxZt+9+A=="
+      }
+    },
+    {
+      "package": "@firebase/performance-types@0.2.5",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fperformance-types/0.2.5",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/performance-types",
+        "gitHead": "6cde0c0230b4c1da01d4a058333daa7663322fd1",
+        "integrity": "sha512-PRzOgB+/M+6AKlEkY8a9xy5Ff5SfZPIh4iShXhn2WAcL/euSbK7bdLqWysHduunNJhGFsXa22Ag3ixqL6rQtYg=="
+      }
+    },
+    {
+      "package": "@firebase/performance@0.7.15",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fperformance/0.7.15",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/performance",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-1XpCEvOH+Cn2qdqmvkHq21I+EqlYwlyU+18v6ISrtKKxMFxJ2mYambiot0YOb+oD6f5neBQaB8azNgy94Bll6g=="
+      }
+    },
+    {
+      "package": "@firebase/remote-config-compat@0.2.32",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fremote-config-compat/0.2.32",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/remote-config-compat",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-b5WUUoRqrSrC7TSfyCeU2ptcfTQZwl5J8hyOH3Pw2BOhKhnwi5S47qF5KIEY7YpDZ7nfv8JA71u9WbSo2O5Ahw=="
+      }
+    },
+    {
+      "package": "@firebase/remote-config-types@0.5.2",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fremote-config-types/0.5.2",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/remote-config-types",
+        "gitHead": "6cde0c0230b4c1da01d4a058333daa7663322fd1",
+        "integrity": "sha512-i8k1omVfoAnaT1ZPv2FFjxMZrATYsO/GnFgHEj5+7fAJLzi8wLnGGv1WK06oEAD6ltrWXSO1HzeNyajn/NjMWw=="
+      }
+    },
+    {
+      "package": "@firebase/remote-config@0.10.1",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fremote-config/0.10.1",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/remote-config",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-nIxZeuH6WigiEPPjdRbtINC3iVCdwXYRpl6pT8Pj4lk18w4+QT3i+IkSQVfD9oPV51+k2NE1nOohCrL68vL+hA=="
+      }
+    },
+    {
+      "package": "@firebase/storage-compat@0.4.7",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fstorage-compat/0.4.7",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/storage-compat",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-tPFfN+azcQPQQz5ZsDNRtV2LMTzkSLyZ7SAWP3ZbXRxvmVqYdZ8sWWiFGABIQ1f9M4Z109pd6734dCIp7tv9EA=="
+      }
+    },
+    {
+      "package": "@firebase/storage-types@0.8.5",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fstorage-types/0.8.5",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/storage-types",
+        "gitHead": "6cde0c0230b4c1da01d4a058333daa7663322fd1",
+        "integrity": "sha512-GEDs5P+rNUfNcS+wxIdOLAHficife2YXtvTJnyi3ssrX11AAtBg+nDUdbYh8vuBzWehVQZPmztGUUnud4L+4yg=="
+      }
+    },
+    {
+      "package": "@firebase/storage@0.14.7",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fstorage/0.14.7",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/storage",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-RZoRd6JKjSCcH9p6t8WXhPo/yNZBqUZULE7OhkrdWtB6DAKFH5N0CxfvNWxaRGl2Mt7sphMGxGXS4/Lgtpo+zg=="
+      }
+    },
+    {
+      "package": "@firebase/util@1.15.4",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Futil/1.15.4",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/util",
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-gH8uzWK4Iar/utbiSDqYTaCFVI9rGDGgbGt6eebInKmobQ+jm5aWvDPsFG8YJ9aP+rk/gOYNWa7XFSTS1+aXbA=="
+      }
+    },
+    {
+      "package": "@firebase/webchannel-wrapper@1.0.7",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40firebase%2Fwebchannel-wrapper/1.0.7",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": "packages/webchannel-wrapper",
+        "gitHead": "6cde0c0230b4c1da01d4a058333daa7663322fd1",
+        "integrity": "sha512-phBFwieDLvkZGYN9CE9ZFNEIoBVksprzsnCzQejCmCHtgwCXReeuRpoEGN9C4EbhONztv8NRV1tau6Rb9pONwQ=="
+      }
+    },
+    {
+      "package": "@humanfs/types@0.15.0",
+      "license": "Apache-2.0",
+      "documents": [],
+      "status": "UNRESOLVED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40humanfs%2Ftypes/0.15.0",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/humanwhocodes/humanfs.git",
+        "directory": null,
+        "gitHead": "85069f193cbacc371c3beb649ce746f8c5a493be",
+        "integrity": "sha512-ZZ1w0aoQkwuUuC7Yf+7sdeaNfqQiiLcSRbfI08oAxqLtpXQr9AIVX7Ay7HLDuiLYAaFPu8oBYNq/QIi9URHJ3Q=="
+      }
+    },
+    {
+      "package": "@img/sharp-libvips-darwin-arm64@1.3.4",
+      "license": "LGPL-3.0-or-later",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40img%2Fsharp-libvips-darwin-arm64/1.3.4",
+        "license": "LGPL-3.0-or-later",
+        "repository": "git+https://github.com/lovell/sharp-libvips.git",
+        "directory": "npm/darwin-arm64",
+        "gitHead": "ebb95f8add54eee8bed840e3fb587e4cbec857d7",
+        "integrity": "sha512-5R89nBYiRdUlSWJxPhO+GVtaXzXSxKnRu/xqMn3KTA3L9EB9Oy/P+Nn2f2vlhPuUdy/Zusb2DarbyTpGCfEDuw=="
+      }
+    },
+    {
+      "package": "@supabase/cli-darwin-arm64@2.122.1",
+      "license": "MIT",
+      "documents": [],
+      "status": "UNRESOLVED",
+      "notes": [
+        "No verified-format GitHub repository and exact gitHead in registry metadata; manual upstream review needed"
+      ],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40supabase%2Fcli-darwin-arm64/2.122.1",
+        "license": "MIT",
+        "repository": "https://github.com/supabase/cli.git",
+        "directory": "packages/cli-darwin-arm64",
+        "gitHead": null,
+        "integrity": "sha512-yttIyKa7QU+yB6oxdErlI7zHYn2ohHSMqjNWzuOiZrwoMfMTCTk4/pbRrTUrL81rj1E0kC3SYNy1o4x6449/kA=="
+      }
+    },
+    {
+      "package": "@tailwindcss/oxide-wasm32-wasi@4.3.5",
+      "license": "MIT",
+      "documents": [],
+      "status": "UNRESOLVED",
+      "notes": [
+        "No verified-format GitHub repository and exact gitHead in registry metadata; manual upstream review needed"
+      ],
+      "registry": {
+        "url": "https://registry.npmjs.org/%40tailwindcss%2Foxide-wasm32-wasi/4.3.5",
+        "license": "MIT",
+        "repository": "git+https://github.com/tailwindlabs/tailwindcss.git",
+        "directory": "crates/node",
+        "gitHead": null,
+        "integrity": "sha512-OJhFmlEfdzMr+avACdi40RPtnkW0B6hXyxL/8r+tnEHBWZji36CYRjEXrrvgBmaYsD3oEOBqwYFRKsYvzFe7Bw=="
+      }
+    },
+    {
+      "package": "esrecurse@4.3.0",
+      "license": "BSD-2-Clause",
+      "documents": [],
+      "status": "UNRESOLVED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/esrecurse/4.3.0",
+        "license": "BSD-2-Clause",
+        "repository": "git+https://github.com/estools/esrecurse.git",
+        "directory": null,
+        "gitHead": "8ceb63797813d9ac69572a671b95cf58ffdf35b6",
+        "integrity": "sha512-KmfKL3b6G+RXvP8N1vr3Tq1kL/oCFgn2NYXEtqP8/L3pKapUA4G8cFVaoF3SU323CD4XypR/ffioHmkti6/Tag=="
+      }
+    },
+    {
+      "package": "firebase@13.5.0",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "065e45b5674f9bf76670496e5472611b3fbd87fbeaf99336725430a9909cb687"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/firebase/13.5.0",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/firebase/firebase-js-sdk.git",
+        "directory": null,
+        "gitHead": "18e946587adb39862e0b22ed4b75da3d214797e7",
+        "integrity": "sha512-9UzXCKt0Gei0zrrU5C0jGx8huEfgtcjGmKezd+a43QgPe0/E3IK4G5r8Pl76CbaurPuPFLV8N1xVK/IX+mPfkg=="
+      }
+    },
+    {
+      "package": "imurmurhash@0.1.4",
+      "license": "MIT",
+      "documents": [],
+      "status": "UNRESOLVED",
+      "notes": [
+        "No verified-format GitHub repository and exact gitHead in registry metadata; manual upstream review needed"
+      ],
+      "registry": {
+        "url": "https://registry.npmjs.org/imurmurhash/0.1.4",
+        "license": "MIT",
+        "repository": "https://github.com/jensyt/imurmurhash-js",
+        "directory": null,
+        "gitHead": null,
+        "integrity": "sha512-JmXMZ6wuvDmLiHEml9ykzqO6lwFbof0GG4IkcGaENdCRDDmMVnny7s5HsIgHCbaq0w2MyPhDqkhTUgS2LU2PHA=="
+      }
+    },
+    {
+      "package": "miniflare@5.20261207.1",
+      "license": "MIT",
+      "documents": [],
+      "status": "UNRESOLVED",
+      "notes": [
+        "No verified-format GitHub repository and exact gitHead in registry metadata; manual upstream review needed"
+      ],
+      "registry": {
+        "url": "https://registry.npmjs.org/miniflare/5.20261207.1",
+        "license": "MIT",
+        "repository": "git+https://github.com/cloudflare/workers-sdk.git",
+        "directory": "packages/miniflare",
+        "gitHead": null,
+        "integrity": "sha512-GnsYrwst8LwY15YjhY5T0+v/cZeLeSwXqlzqjbjluFjhIhuSFnFggaTEb5xBUX5Oa5zd2GZORSOiro114WRXkA=="
+      }
+    },
+    {
+      "package": "natural-compare@1.4.0",
+      "license": "MIT",
+      "documents": [],
+      "status": "UNRESOLVED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/natural-compare/1.4.0",
+        "license": "MIT",
+        "repository": "git://github.com/litejs/natural-compare-lite.git",
+        "directory": null,
+        "gitHead": "eec83eee67cfac84d6db30cdd65363f155673770",
+        "integrity": "sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw=="
+      }
+    },
+    {
+      "package": "stackback@0.0.2",
+      "license": "MIT",
+      "documents": [],
+      "status": "UNRESOLVED",
+      "notes": [
+        "No verified-format GitHub repository and exact gitHead in registry metadata; manual upstream review needed"
+      ],
+      "registry": {
+        "url": "https://registry.npmjs.org/stackback/0.0.2",
+        "license": "MIT",
+        "repository": "git://github.com/shtylman/node-stackback.git",
+        "directory": null,
+        "gitHead": null,
+        "integrity": "sha512-1XMJE5fQo1jGH6Y/7ebnwPOBEkIEnT4QF32d5R1+VXdXveM0IBMJt8zfaxX1P3QhVwrYe+576+jkANtSS2mBbw=="
+      }
+    },
+    {
+      "package": "supabase@2.122.1",
+      "license": "MIT",
+      "documents": [],
+      "status": "UNRESOLVED",
+      "notes": [
+        "No verified-format GitHub repository and exact gitHead in registry metadata; manual upstream review needed"
+      ],
+      "registry": {
+        "url": "https://registry.npmjs.org/supabase/2.122.1",
+        "license": "MIT",
+        "repository": "https://github.com/supabase/cli.git",
+        "directory": "apps/cli",
+        "gitHead": null,
+        "integrity": "sha512-uorIJ5Cu8qeJtudBmj1eoFrQzriy7TRPtNM9Kiwb5BDOR7xPGIr1cSBaNCjUncJfKl3swuUrfVJsWz0+ywmEMA=="
+      }
+    },
+    {
+      "package": "tr46@0.0.3",
+      "license": "MIT",
+      "documents": [],
+      "status": "UNRESOLVED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/tr46/0.0.3",
+        "license": "MIT",
+        "repository": "git+https://github.com/Sebmaster/tr46.js.git",
+        "directory": null,
+        "gitHead": "a8009f9ce80ff5dbe71dd71e203afe4e4c878d28",
+        "integrity": "sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw=="
+      }
+    },
+    {
+      "package": "undici-types@5.26.5",
+      "license": "MIT",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/undici-types/5.26.5",
+        "license": "MIT",
+        "repository": "git+https://github.com/nodejs/undici.git",
+        "directory": null,
+        "gitHead": "9197790ae0d015b40b75fd0c5cdb7420704b5272",
+        "integrity": "sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA=="
+      }
+    },
+    {
+      "package": "workerd@1.20261207.1",
+      "license": "Apache-2.0",
+      "documents": [
+        {
+          "source": "upstream",
+          "path": "LICENSE",
+          "file": "upstream--LICENSE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        }
+      ],
+      "status": "EVIDENCE_FOUND_REVIEW_REQUIRED",
+      "notes": [],
+      "registry": {
+        "url": "https://registry.npmjs.org/workerd/1.20261207.1",
+        "license": "Apache-2.0",
+        "repository": "git+https://github.com/cloudflare/workerd.git",
+        "directory": null,
+        "gitHead": "39a8328857fc2ae9eee64e9f8301861d4098cab8",
+        "integrity": "sha512-vOuf9okxAHmCPuWjlH1sb/iM/1K/GWMOv9IKXujErf8fSoZ/Gt7MEHmTBG8cMQImEVECo4yd9jPfaCgm3lRZwA=="
+      }
+    },
+    {
+      "package": "wrangler@4.172.1",
+      "license": "MIT OR Apache-2.0",
+      "documents": [],
+      "status": "UNRESOLVED",
+      "notes": [
+        "No verified-format GitHub repository and exact gitHead in registry metadata; manual upstream review needed"
+      ],
+      "registry": {
+        "url": "https://registry.npmjs.org/wrangler/4.172.1",
+        "license": "MIT OR Apache-2.0",
+        "repository": "git+https://github.com/cloudflare/workers-sdk.git",
+        "directory": "packages/wrangler",
+        "gitHead": null,
+        "integrity": "sha512-SbuDOa55HmlQp1f4WhAMYeswaQUcpdonZ7k1QxduwtP6HV/pve56VqodAiPAkbHEVqV9/ZWZbJI1ZN8CEGdWaQ=="
+      }
+    }
+  ]
+}
