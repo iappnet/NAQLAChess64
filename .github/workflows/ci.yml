@@ -1,4 +1,4 @@
-name: CI - P0 quality gate
+name: CI - P1 quality gate
 on:
   push:
     branches: [main]

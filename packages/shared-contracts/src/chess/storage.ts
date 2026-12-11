@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+import {createGame,play,pauseGame,current,tail,status} from './game.ts';
+import type {Game,End} from './game.ts';
+import type {Clock} from './clock.ts';
+import {validateComputer} from './computer.ts';
+const validClock=(c:Clock)=>c&&typeof c.enabled==='boolean'&&[c.white,c.black,c.increment,c.anchor].every(x=>Number.isFinite(x)&&x>=0)&&[null,'white','black'].includes(c.running)&&c.increment<=120000;
+export function restore(raw:string):Game{if(raw.length>2_000_000)throw Error('INVALID_SAVE');const g=JSON.parse(raw) as Game;if(g.schema!==1||!Array.isArray(g.plies)||g.plies.length>2000||!Number.isInteger(g.cursor)||g.cursor<0||g.cursor>g.plies.length||!validClock(g.clock)||!validClock(g.initialClock)||!Array.isArray(g.headers)||g.headers.some(x=>!Array.isArray(x)||x.length!==2||x.some(y=>typeof y!=='string')))throw Error('INVALID_SAVE');let rebuilt=createGame(g.variant,518,0,0,g.initial);for(const ply of g.plies){rebuilt=play(rebuilt,ply.uci,0);const actual=rebuilt.plies.at(-1)!;if(actual.fen!==ply.fen||actual.san!==ply.san||!validClock(ply.clock))throw Error('INVALID_SAVE');}if(g.end&&!['1-0','0-1','1/2-1/2'].includes(g.end.result))throw Error('INVALID_SAVE');const required=status(rebuilt).end;if(required&&required.result!==g.end?.result)throw Error('INVALID_SAVE');const end:End|null=required??g.end;const computer=validateComputer(g.computer);if(computer?.engine==='maia'&&g.variant!=='standard')throw Error('INVALID_COMPUTER_VARIANT');const saved={...g,computer,end,clock:{...g.clock,running:null,anchor:0}};current(saved);if(!tail(saved)&&saved.clock.running)throw Error('INVALID_SAVE');return saved;}
+export const serialize=(g:Game,now:number)=>JSON.stringify(pauseGame(g,now));

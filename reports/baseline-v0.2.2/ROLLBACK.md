@@ -1,0 +1,2 @@
+# Rollback P1
+خط أساس P0 v0.1.11 مثبت في GitHub. Worker ID `cb775e47-45b3-4e83-bc75-6eb255b5550d` نجح في اختبار الاستعادة السابق. تحقق من الإصدارات قبل التراجع. نفذ `pnpm exec wrangler rollback cb775e47-45b3-4e83-bc75-6eb255b5550d --env staging` فقط بعد تأكيد القصد، ثم `curl -fsS https://naqlachess64.iappnet.workers.dev/api/health` وتحقق من v0.1.11. لا تعِد ضبط DB، ولا تغيّر الموارد المرتبطة. إصدار P1 لم يُنشر أثناء إعداد هذه الحزمة.

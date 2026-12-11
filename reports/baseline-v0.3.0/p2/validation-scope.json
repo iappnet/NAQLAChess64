@@ -1,0 +1,22 @@
+{
+  "version": "0.3.0",
+  "runtime": "Linux Node 22.16.0",
+  "portableSubset": {
+    "passed": 91,
+    "failed": 0,
+    "excluded": 16,
+    "newUciProtocolTests": 7
+  },
+  "stockfishBinaryExecution": "NOT_RUN",
+  "fullTypecheck": "NOT_RUN",
+  "frozenInstall": "NOT_RUN",
+  "lint": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "db": "NOT_RUN",
+  "audit": "NOT_RUN",
+  "maia": "NOT_IMPLEMENTED",
+  "targetedTypecheck": "PASS",
+  "lockDelta": "stockfish@18.0.8 only; integrity from published package-lock, not independently downloaded",
+  "upstreamPackageMetadata": "https://app.unpkg.com/stockfish@18.0.8/files/package.json",
+  "upstreamIntegrityEvidence": "https://github.com/Divyansh-dev12/Chess-game/blob/main/package-lock.json"
+}

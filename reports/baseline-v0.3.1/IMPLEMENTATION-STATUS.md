@@ -1,0 +1,2 @@
+# Current status
+P0 accepted with recorded exceptions. P1 v0.2.2 accepted locally and deployed to staging; post-deploy smoke/cloud acceptance and GitHub update remain pending. P2 v0.3.0 Mac evidence: frozen install, audit, 107 portable, full typecheck, build and 29 E2E passed (3 intentional skips); ESLint prefer-const failed. v0.3.1 fixes that issue; full Mac verification pending. Maia not implemented. P3–P9 not started.

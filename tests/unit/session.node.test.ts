@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {GameSession} from '../../packages/shared-contracts/src/chess/session.ts';
+import {newClock,resume,pause,settle} from '../../packages/shared-contracts/src/chess/clock.ts';
+import {searchStockfish} from '../../packages/shared-contracts/src/chess/computer.ts';
+import type {UciPort} from '../../packages/shared-contracts/src/chess/computer.ts';
+import {STANDARD_FEN} from '../../packages/shared-contracts/src/chess/start.ts';
+test('game session cannot search before start, or while paused',()=>{const s=new GameSession();assert.equal(s.state,'ready');assert.throws(()=>s.beginSearch(),/SESSION_NOT_PLAYING/);s.transition('playing');assert.ok(s.playing);s.transition('paused');assert.throws(()=>s.beginSearch(),/SESSION_NOT_PLAYING/);});
+test('pause aborts current search immediately and rejects late completion',()=>{const s=new GameSession('playing'),c=s.beginSearch();assert.ok(s.accepts(c));s.transition('paused');assert.ok(c.signal.aborted);assert.ok(!s.accepts(c));s.transition('playing');const next=s.beginSearch();assert.ok(s.accepts(next));assert.ok(!s.accepts(c));s.release(c);assert.ok(s.accepts(next));});
+test('new game and replacement invalidate even a previously resolved search',()=>{const s=new GameSession('playing'),a=s.beginSearch();s.transition('ready');assert.ok(a.signal.aborted);s.transition('playing');const b=s.beginSearch();s.cancelSearch();assert.ok(b.signal.aborted);assert.ok(!s.accepts(b));});
+test('unified pause freezes both clocks, resume starts only side to move',()=>{const started=resume(newClock(5,2),'white',1000);const stopped=pause(started,2500);assert.equal(stopped.white,298500);assert.equal(stopped.black,300000);assert.deepEqual(settle(stopped,99000),stopped);const running=resume(stopped,'white',100000);assert.equal(settle(running,100500).white,298000);assert.equal(settle(running,100500).black,300000);});
+test('session pause terminates UCI worker synchronously and prevents bestmove',async()=>{const s=new GameSession('playing'),controller=s.beginSearch();let terminated=0;const port:UciPort={postMessage:()=>{},terminate:()=>{terminated++;},onmessage:null,onerror:null};const result=searchStockfish(port,{variant:'standard',initial:STANDARD_FEN,moves:[],level:2},controller.signal);const late=port.onmessage;s.transition('paused');late?.({data:'bestmove e2e4'});await assert.rejects(result,/ENGINE_CANCELLED/);assert.equal(terminated,1);assert.equal(port.onmessage,null);assert.ok(!s.accepts(controller));});

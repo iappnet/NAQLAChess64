@@ -8,6 +8,7 @@ async function walk(dir,prefix=''){const result=[];for(const e of await readdir(
 const files=(await walk(root)).filter(x=>!['sw.js','fcm-bundle.js','_headers'].includes(x)&&!x.endsWith('.map')).sort();
 const h=createHash('sha256');for(const f of files){h.update(f);h.update(await readFile(join(root,f)));}
 const runtime=await readFile('scripts/sw-runtime.js','utf8');h.update(runtime);
-const config=`const CACHE='naqlachess64-shell-${h.digest('hex').slice(0,16)}';\nconst PRECACHE=${JSON.stringify(files.map(x=>x==='index.html'?'/':'/'+x))};\n`;
+const optional=files.filter(f=>f.startsWith('engines/maia3-5m/'));const core=files.filter(f=>!optional.includes(f));
+const config=`const CACHE='naqlachess64-shell-${h.digest('hex').slice(0,16)}';\nconst PRECACHE=${JSON.stringify(core.map(x=>x==='index.html'?'/':'/'+x))};\nconst OPTIONAL_ASSETS=${JSON.stringify(optional.map(x=>'/'+x))};\n`;
 await writeFile(join(root,'sw.js'),config+runtime);
-console.log(`PWA: ${files.length} files precached.`);
+console.log(`PWA: ${core.length} files precached; ${optional.length} optional Maia assets cached on demand.`);

@@ -1,0 +1,14 @@
+{
+  "base": "v0.1.11",
+  "newPackages": [
+    "@badrap/result@0.3.1",
+    "chessground@9.2.1",
+    "chessops@0.15.0"
+  ],
+  "existingPackagesUnchanged": true,
+  "existingSnapshotsUnchanged": true,
+  "overridesUnchanged": true,
+  "oldLockSha256": "21b486e886f46a1eb5e83c632c7ff93111c8aee0dbdde818ef7357d1443ee6ec",
+  "newLockSha256": "08898b4ffbd704adab06708c0fd689234cd666b8f3d220f2255e16c01cfbd3c2",
+  "integrityVerification": "PASS on user Mac v0.2.0 frozen installation; lock byte-identical in v0.2.1"
+}

@@ -1,0 +1,2 @@
+# P0–P9
+P0 foundation 0.1.11: معتمدة للانتقال بقرار المستخدم؛ الاستثناءات موثقة. P1 rules/board local 0.2.2: candidate، قبول متبقٍ. P2 Stockfish/Maia 0.3.0، P3 learning/training 0.4.0، P4 analysis/coach 0.5.0، P5 notebook/sync 0.6.0، P6 online 0.7.0، P7 tournaments/community 0.8.0، P8 production readiness 0.9.0، P9 release 1.0.0: لم تبدأ. Standard/Chess960 فقط. 500 concurrent target at final release. Local DevOps، GitHub Free، لا خدمات مدفوعة للتطوير.

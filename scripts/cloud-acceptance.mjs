@@ -13,7 +13,7 @@ try{
  const base=new URL(process.env.SITE_URL||'http://127.0.0.1:8787');
  if(base.protocol!=='https:'&&!(base.protocol==='http:'&&['127.0.0.1','localhost'].includes(base.hostname)))throw new Error('HTTPS or loopback required');
  if(base.username||base.password)throw new Error('Credentials in URL are prohibited');
- const c=await body(await request(new URL('/api/config',base)));if(!c?.supabase||c.version!=='0.1.11')throw new Error('Expected configured v0.1.11 site');
+ const c=await body(await request(new URL('/api/config',base)));if(!c?.supabase||c.version!=='0.3.2')throw new Error('Expected configured v0.3.2 site');
  const sup=new URL(c.supabase.url);if(sup.protocol!=='https:'||!sup.hostname.endsWith('.supabase.co'))throw new Error('Expected hosted Supabase project');
  const key=c.supabase.publishableKey;if(!key.startsWith('sb_publishable_'))throw new Error('Use a publishable key for this test');
  let mute=false;const output=new Writable({write(chunk,_enc,cb){if(!mute)process.stdout.write(chunk);cb();}});

@@ -3,7 +3,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://*.googleapis.com https://*.firebaseinstallations.googleapis.com https://*.fcmregistrations.googleapis.com http://127.0.0.1:54321 http://localhost:54321; worker-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; frame-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://*.googleapis.com https://*.firebaseinstallations.googleapis.com https://*.fcmregistrations.googleapis.com http://127.0.0.1:54321 http://localhost:54321; worker-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; frame-src 'none'
 /sw.js
   Cache-Control: no-cache
 /fcm-sw.js
@@ -14,4 +14,10 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /
+  Cache-Control: no-cache
+
+/engines/stockfish-18.0.8/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/engines/maia3-5m/*
   Cache-Control: no-cache

@@ -1,0 +1,32 @@
+{
+  "version": "0.2.1",
+  "runtime": "Linux Node 22.16.0",
+  "portableSubset": {
+    "passed": 81,
+    "failed": 0,
+    "excluded": "16 chessops-dependent rule tests"
+  },
+  "typescriptSyntax": {
+    "files": 36,
+    "errors": 0
+  },
+  "fullTypecheck": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "database": "NOT_RUN",
+  "audit": "NOT_RUN",
+  "reference": "NOT_RUN",
+  "lockUnchangedFrom020": true,
+  "previousMacEvidence": {
+    "version": "0.2.0",
+    "portablePassed": 95,
+    "chessTestsPassed": 23,
+    "vitestPassed": 4,
+    "browserPassed": 14,
+    "browserFailed": 2,
+    "browserSkipped": 2,
+    "referencePositions": 10000,
+    "referenceChess960Starts": 960,
+    "securityAdvisories": 0,
+    "sbomComponents": 551
+  }
+}

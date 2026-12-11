@@ -1,0 +1,15 @@
+{
+  "version": "0.3.2",
+  "runtime": "Node 22.16.0 (portable subset only)",
+  "portable_executed": 104,
+  "portable_failed": 0,
+  "portable_not_executed": "16 Chessops tests (npm unavailable)",
+  "targeted_typecheck": "PASS",
+  "syntax": "PASS",
+  "real_maia": "NOT EXECUTED",
+  "browser": "NOT EXECUTED",
+  "full_typecheck_lint_audit_db": "NOT EXECUTED",
+  "base_lock_unchanged": true,
+  "sql_unchanged": true,
+  "prior_user_run": "v0.3.1: 109 portable + 4 Vitest + 29 E2E pass; 3 skipped; no db in supplied log"
+}

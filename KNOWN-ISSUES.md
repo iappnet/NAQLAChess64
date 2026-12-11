@@ -1,7 +1,11 @@
-# العوائق والملاحظات — v0.1.11
-- البيئة المتاحة Linux Node 22.16.0 بلا pnpm/Node 24/Docker؛ تعذر التحقق المتكامل. لا ادعاء نجاح جديد لـESLint 10 أو Playwright أو Docker أو التدقيق الحي.
-- Docker loopback: v0.1.8 رفض NON_LOOPBACK_BINDING على Mac. v0.1.10 يفرض HostIp عند create بوسيط Unix مؤقت مع شبكة فريدة وفحص bindings؛ إذا تعذر الفحص يتوقف النشر. Docker 28+ موصى به؛ لا ضمان ضد برامج محلية أخرى أو مستخدمين محليين. لا تستخدم Docker daemon بعيدًا. المسار الجديد يدعم Unix socket (macOS/Linux) فقط؛ Windows named pipe غير معتمد. المخرجات الخام لأوامر Supabase لا تحفظ عمدًا؛ عند فشل غير مصنف راجع السبب محليًا بحذر.
-- FCM على النطاق المنشور، استعادة كلمة المرور، Google بعد تهيئته، iPhone PWA offline، مراجعة التراخيص، رفع السورس الموافق، Rollback والاعتماد النهائي ما زالت متبقية حسب آخر الأدلة.
-- Actions معطل بقرار المالك، وP1 لم تبدأ. لا تغيير للتبعيات؛ تدقيق حي جديد إلزامي.
+# NAQLAChess64 v0.3.2 — P2 candidate
 
-- v0.1.10 Mac: قاعدة البيانات Healthy وربط 127.0.0.1 مثبت؛ تهيئة المخطط علقت عند container_wait. عيب حجب ترويسات HTTP مثبت بإعادة إنتاج مستقلة على Unix socket. v0.1.11 يصلحه بإرسال الترويسات فورًا؛ لا يعد هذا إثبات نجاح دورة Mac أو pgTAP حتى التجربة الفعلية.
+- Unified explicit Start / Pause / Resume controls for timed and untimed games. The board and engine are inactive until Start; Pause cancels inference synchronously, freezes clocks and rejects late moves. Clocks and control sit beside the board on desktop, above it on mobile.
+- Stockfish 18.0.8 remains available for Standard and Chess960. Maia-3 (5M ONNX) is an optional real neural inference adapter for Standard only, with six target rating inputs; ratings are not calibrated playing strength. No fake fallback.
+- Base lockfile unchanged; explicit Maia activation resolves stable exact npm versions and extends the lock under the existing strict audit/frozen-install policy. Model pinned to converted upstream revision and SHA256; build checks asset size, and worker checks model hash. Model assets loaded on demand and cached when possible. Actual Maia browser inference is NOT verified in this environment.
+- P0 accepted; P1 v0.2.2 locally accepted and deployed, post-deploy cloud tests and GitHub update deferred. P2 in progress; P3–P9 not started as independent phases.
+
+## Run
+`pnpm run project:setup` then `pnpm run engine:enable-maia --confirm-maia` and `pnpm run test:maia`. Stop on failure; do not bypass strict audit. Then `pnpm run project:dev`. Stop the dev server, run `pnpm run project:verify` with Docker running. Deployment and release require actual prepared Maia assets in addition to existing quality gates. Base Stockfish-only verification may skip Maia; it does not close P2.
+
+Physical iPhone performance/offline, actual browser tests for v0.3.2, DB, audit, cloud and Maia inference remain unverified. No paid server, no remote DB migration. Prior documentation retained in reports/baseline-v0.3.1/.

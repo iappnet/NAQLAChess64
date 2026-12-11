@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-export const VERSION = '0.1.11';
-export const PHASE = 'P0';
+export const VERSION = '0.3.2';
+export const PHASE = 'P2';
 export const VARIANTS = ['standard', 'chess960'] as const;
 export type Variant = typeof VARIANTS[number];
 export const LOCALES = ['ar','en'] as const;

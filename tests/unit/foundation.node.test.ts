@@ -38,7 +38,7 @@ test('Unicode display name max length remains codepoint based',()=>{
  assert.ok(parseProfilePatch({display_name:'😀'.repeat(60)}));
  assert.equal(parseProfilePatch({display_name:'😀'.repeat(61)}),null);
 });
-test('release version matches corrective P0',async()=>{
+test('release version matches P2',async()=>{
  const response=await handle(request('/api/health'),env);
- assert.equal((await response.json()).version,'0.1.11');
+ const body=await response.json();assert.equal(body.version,'0.3.2');assert.equal(body.phase,'P2');
 });

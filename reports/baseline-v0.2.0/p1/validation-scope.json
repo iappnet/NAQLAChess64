@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "runtime": "Linux Node 22.16.0",
+  "portableSubset": {
+    "passed": 79,
+    "failed": 0,
+    "includesP0": 72,
+    "newIndependent": 7
+  },
+  "rulesIntegration": "NOT_RUN_DEPENDENCIES_UNAVAILABLE",
+  "reference": "NOT_RUN_PYTHON_CHESS_UNAVAILABLE",
+  "semanticTypecheck": "NOT_RUN",
+  "lint": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "securityAudit": "NOT_RUN",
+  "cloud": "NOT_RUN"
+}

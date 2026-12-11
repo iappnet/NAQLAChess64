@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+import {Chess} from 'chessops/chess';
+import {parseFen,makeFen} from 'chessops/fen';
+import {parseUci,makeUci,makeSquare} from 'chessops/util';
+import {makeSan,parseSan} from 'chessops/san';
+import {parsePgn,makePgn,defaultHeaders,Node,ChildNode} from 'chessops/pgn';
+import type {NormalMove,Role,Color} from 'chessops/types';
+import {chessgroundDests} from 'chessops/compat';
+import type {Variant} from '../index.ts';
+import {STANDARD_FEN,chess960Fen} from './start.ts';
+import {afterMove,newClock,pause,settle} from './clock.ts';
+import type {Clock} from './clock.ts';
+import type {ComputerConfig} from './computer.ts';
+export type Result='1-0'|'0-1'|'1/2-1/2'|'*';
+export type End={result:Result;reason:string};
+export type Ply={uci:string;san:string;fen:string;clock:Clock};
+export type Game={schema:1;computer?:ComputerConfig;variant:Variant;initial:string;index:number|null;initialClock:Clock;plies:Ply[];cursor:number;clock:Clock;end:End|null;headers:[string,string][];};
+export function position(fen:string,variant:Variant):Chess{
+ if(variant!=='standard'&&variant!=='chess960')throw Error('INVALID_VARIANT');
+ if(fen.length>200||fen.trim().split(/\s+/).length!==6)throw Error('INVALID_FEN');
+ const fields=fen.trim().split(/\s+/);if(!/^\d+$/.test(fields[4])||!/^\d+$/.test(fields[5])||!Number.isSafeInteger(Number(fields[4]))||!Number.isSafeInteger(Number(fields[5]))||Number(fields[5])<1)throw Error('INVALID_FEN');const setup=parseFen(fen).unwrap();if(setup.pockets||setup.remainingChecks)throw Error('INVALID_VARIANT');
+ const p=Chess.fromSetup(setup).unwrap();
+ if(!p.castles.castlingRights.equals(setup.castlingRights))throw Error('INVALID_CASTLING');
+ if(variant==='standard')for(const color of ['white','black'] as const){const offset=color==='white'?0:56;const rights=p.castles.rook[color];if((rights.a!==undefined||rights.h!==undefined)&&p.board.kingOf(color)!==offset+4||rights.a!==undefined&&rights.a!==offset||rights.h!==undefined&&rights.h!==offset+7)throw Error('INVALID_CASTLING');}
+ return p;
+}
+export const fenOf=(p:Chess)=>makeFen(p.toSetup());
+export function createGame(variant:Variant,index=518,minutes=0,increment=0,fen?:string):Game{const initial=fenOf(position(fen??(variant==='standard'?STANDARD_FEN:chess960Fen(index)),variant));const clock=newClock(minutes,increment);const g:Game={schema:1,variant,initial,index:variant==='chess960'&&!fen?index:null,initialClock:clock,plies:[],cursor:0,clock,end:null,headers:[]};g.end=status(g).end;return g;}
+export const current=(g:Game)=>position(g.cursor?g.plies[g.cursor-1].fen:g.initial,g.variant);
+export const tail=(g:Game)=>g.cursor===g.plies.length;
+export const key=(p:Chess)=>fenOf(p).split(' ').slice(0,4).join(' ');
+export function status(g:Game):{end:End|null;claim:string|null;check:boolean;turn:Color}{const p=current(g),check=p.isCheck();let end:End|null=null;const outcome=p.outcome();if(outcome)end={result:outcome.winner==='white'?'1-0':outcome.winner==='black'?'0-1':'1/2-1/2',reason:p.isCheckmate()?'checkmate':p.isStalemate()?'stalemate':'material'};const k=key(p),repeats=[g.initial,...g.plies.slice(0,g.cursor).map(x=>x.fen)].filter(f=>f.split(' ').slice(0,4).join(' ')===k).length;if(!end&&p.halfmoves>=150)end={result:'1/2-1/2',reason:'75move'};if(!end&&repeats>=5)end={result:'1/2-1/2',reason:'fivefold'};if(tail(g)&&g.end)end=g.end;return {end,claim:end?null:repeats>=3?'threefold':p.halfmoves>=100?'50move':null,check,turn:p.turn};}
+export function legalMoves(p:Chess):NormalMove[]{const moves:NormalMove[]=[];for(const [from,dests] of p.allDests())for(const to of dests){if(p.board.get(from)?.role==='pawn'&&(to<8||to>=56))for(const promotion of ['queen','rook','bishop','knight'] as const)moves.push({from,to,promotion});else moves.push({from,to});}return moves;}
+export const destinations=(g:Game)=>chessgroundDests(current(g),{chess960:g.variant==='chess960'});
+export function normalizedMove(p:Chess,uci:string,variant:Variant):NormalMove{const m=parseUci(uci);if(!m||!('from' in m)||!p.isLegal(m))throw Error('ILLEGAL_MOVE');const moves=legalMoves(p);let found=moves.find(x=>x.from===m.from&&x.to===m.to&&x.promotion===m.promotion);if(!found&&variant==='standard'&&p.board.get(m.from)?.role==='king'&&Math.abs(m.to-m.from)===2){found=moves.find(x=>x.from===m.from&&x.to===p.castles.rook[p.turn][m.to>m.from?'h':'a']);}if(!found)throw Error('ILLEGAL_MOVE');return found;}
+export function externalUci(p:Chess,m:NormalMove,variant:Variant):string{if(variant==='standard'&&p.board.get(m.from)?.role==='king'&&p.board.get(m.to)?.color===p.turn){return makeUci({...m,to:(m.from&56)+(m.to>m.from?6:2)});}return makeUci(m);}
+export function promotionNeeded(g:Game,from:string,to:string):boolean{const p=current(g);return legalMoves(p).some(m=>makeSquare(m.from)===from&&makeSquare(m.to)===to&&!!m.promotion);}
+export function flag(g:Game,now:number):Game{if(g.end||!tail(g))return g;const c=settle(g.clock,now);const loser=c.running;if(!loser||c[loser]>0)return g;const winner=loser==='white'?'black':'white';const p=current(g);return {...g,clock:pause(c,now),end:{result:p.hasInsufficientMaterial(winner)?'1/2-1/2':winner==='white'?'1-0':'0-1',reason:'timeout'}};}
+export function play(g:Game,uci:string,now:number):Game{const f=flag(g,now);if(f!==g)return f;if(!tail(g)||status(g).end)throw Error('GAME_ENDED_OR_REPLAY');const p=current(g),m=normalizedMove(p,uci,g.variant),san=makeSan(p,m),canonical=externalUci(p,m,g.variant);const clock=afterMove(g.clock,p.turn,now);p.play(m);const plies=[...g.plies,{uci:canonical,san,fen:fenOf(p),clock:pause(clock,now)}];const next:Game={...g,plies,cursor:plies.length,clock};const end=status(next).end;return end?{...next,end,clock:pause(clock,now)}:next;}
+export function navigate(g:Game,cursor:number,now:number):Game{return {...pauseGame(g,now),cursor:Math.max(0,Math.min(g.plies.length,Math.trunc(cursor)))};}
+export function undo(g:Game,now:number):Game{const plies=g.plies.slice(0,-1);return {...g,plies,cursor:plies.length,end:null,clock:pause(plies.at(-1)?.clock??g.initialClock,now)};}
+export function finish(g:Game,reason:'resign'|'agreement'|'claim',now:number):Game{const expired=flag(g,now);if(expired!==g)return expired;if(!tail(g)||status(g).end)throw Error('GAME_ENDED');const s=status(g);if(reason==='claim'&&!s.claim)throw Error('NO_DRAW_CLAIM');return {...g,clock:pause(g.clock,now),end:{result:reason==='resign'?(s.turn==='white'?'0-1':'1-0'):'1/2-1/2',reason:reason==='claim'?s.claim!:reason}};}
+export function exportPgn(g:Game):string{const headers=defaultHeaders();for(const [k,v] of g.headers)headers.set(k,v);headers.set('Event',headers.get('Event')==='?'?'NAQLAChess64 local':headers.get('Event')!);headers.set('Result',status({...g,cursor:g.plies.length}).end?.result??'*');if(g.variant==='chess960')headers.set('Variant','Chess960');else headers.delete('Variant');if(g.variant==='chess960'||g.initial!==STANDARD_FEN){headers.set('SetUp','1');headers.set('FEN',g.initial);}else{headers.delete('SetUp');headers.delete('FEN');}const moves=new Node<{san:string}>();let node=moves;for(const m of g.plies){const child=new ChildNode({san:m.san});node.children.push(child);node=child;}return makePgn({headers,moves});}
+/** Single mainline only: reject unsupported annotations rather than silently discard. */
+export function importPgn(text:string):Game{if(text.length>200000)throw Error('PGN_TOO_LARGE');const body=text.replace(/^\s*\[[A-Za-z0-9_]+\s+"(?:[^"\\]|\\.)*"\]\s*$/gm,'').trim();if(/[{}();$!?]/.test(body))throw Error('PGN_ANNOTATIONS_UNSUPPORTED');const tokens=body.replace(/\b\d+\.{1,3}/g,' ').split(/\s+/).filter(Boolean);const resultTokens=tokens.filter(x=>['1-0','0-1','1/2-1/2','*'].includes(x));if(resultTokens.length>1||resultTokens.length===1&&tokens.at(-1)!==resultTokens[0])throw Error('PGN_SINGLE_GAME');const sanTokens=tokens.filter(x=>!['1-0','0-1','1/2-1/2','*'].includes(x));if(sanTokens.some(x=>! /^(?:[O0]-[O0](?:-[O0])?|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?)[+#]?$/.test(x)))throw Error('INVALID_PGN_TOKEN');const games=parsePgn(text);if(games.length!==1)throw Error('PGN_SINGLE_GAME');const src=games[0],v=src.headers.get('Variant')?.toLowerCase();if(v&&!['standard','chess','chess960','fischerandom','fischer random'].includes(v))throw Error('INVALID_VARIANT');const variant:Variant=v&&['chess960','fischerandom','fischer random'].includes(v)?'chess960':'standard';const fen=src.headers.get('FEN');if(variant==='chess960'&&!fen)throw Error('MISSING_960_FEN');let g=createGame(variant,518,0,0,fen);g.headers=[...src.headers];let count=0;for(const data of src.moves.mainline()){if(++count>2000)throw Error('PGN_TOO_LONG');const p=current(g),m=parseSan(p,data.san);if(!m||!('from' in m))throw Error('ILLEGAL_PGN');g=play(g,externalUci(p,m,variant),0);}if(count!==sanTokens.length)throw Error('PGN_MOVE_COUNT_MISMATCH');const result=src.headers.get('Result');if(resultTokens.length&&resultTokens[0]!==result)throw Error('RESULT_MISMATCH');if(result&&result!=='*'){if(!['1-0','0-1','1/2-1/2'].includes(result))throw Error('INVALID_RESULT');if(status(g).end&&status(g).end?.result!==result)throw Error('RESULT_MISMATCH');g.end??={result:result as Result,reason:'imported'};}return g;}
+export function perft(p:Chess,depth:number):number{if(depth===0)return 1;let n=0;for(const m of legalMoves(p)){const next=p.clone();next.play(m);n+=perft(next,depth-1);}return n;}
+export const promotionChar=(role:Role)=>({queen:'q',rook:'r',bishop:'b',knight:'n',pawn:'p',king:'k'}[role]);
+export const pauseGame=(g:Game,now:number):Game=>{const expired=flag(g,now);return {...expired,clock:pause(expired.clock,now)};};
+
+export function claimByMove(g:Game,uci:string,now:number):Game{const expired=flag(g,now);if(expired!==g)return expired;if(!tail(g)||status(g).end)throw Error('GAME_ENDED');const proposed=play(g,uci,now);const s=status(proposed);const reason=s.claim??(s.end?.reason==='fivefold'?'threefold':s.end?.reason==='75move'?'50move':null);if(!reason)throw Error('NO_DRAW_CLAIM');return {...g,clock:pause(g.clock,now),end:{result:'1/2-1/2',reason}};}

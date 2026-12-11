@@ -1,0 +1,34 @@
+{
+  "version": "0.3.1",
+  "runtime": "Linux Node 22.16.0",
+  "portableSubset": {
+    "passed": 93,
+    "failed": 0,
+    "excludedChessopsTests": 16,
+    "uciTests": 9
+  },
+  "targetedTypecheck": "PASS",
+  "typescriptSyntax": "42 files PASS",
+  "scriptSyntax": "PASS",
+  "fullTypecheck": "NOT_RUN",
+  "lint": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "db": "NOT_RUN",
+  "audit": "NOT_RUN",
+  "frozenInstall": "NOT_RUN",
+  "stockfishBinaryExecution": "NOT_RUN",
+  "maia": "NOT_IMPLEMENTED",
+  "userRun_v0.3.0": {
+    "portablePassed": 107,
+    "lint": "FAIL prefer-const timer",
+    "typecheck": "PASS",
+    "frozenInstall": "PASS",
+    "audit": "PASS no reported advisories",
+    "build": "PASS",
+    "browserPassed": 29,
+    "browserSkipped": 3,
+    "stockfishStandardChess960": "PASS",
+    "chromiumOfflineStockfish": "PASS"
+  },
+  "lockSha256": "fef05e4850d11adaf08b319ec074500c0da9ec065ef3d83bb17f18b2981042cb"
+}

@@ -1,6 +1,6 @@
 {
   "name": "naqlachess64",
-  "version": "0.1.11",
+  "version": "0.3.2",
   "private": true,
   "type": "module",
   "license": "AGPL-3.0-or-later",
@@ -10,8 +10,8 @@
     "pnpm": "10.11.0"
   },
   "scripts": {
-    "dev": "vite --config apps/web/vite.config.ts",
-    "build": "vite build --config apps/web/vite.config.ts && node scripts/build-sw.mjs",
+    "dev": "node scripts/prepare-stockfish.mjs && node scripts/prepare-maia.mjs && vite --config apps/web/vite.config.ts",
+    "build": "node scripts/prepare-stockfish.mjs && node scripts/prepare-maia.mjs && vite build --config apps/web/vite.config.ts && node scripts/build-sw.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
@@ -35,19 +35,30 @@
     "project:deploy": "node scripts/local-devops.mjs deploy",
     "project:release": "node scripts/local-devops.mjs release",
     "project:smoke": "node scripts/smoke.mjs",
-    "project:cloud-test": "node scripts/cloud-acceptance.mjs"
+    "project:cloud-test": "node scripts/cloud-acceptance.mjs",
+    "test:chess-reference": "python3 scripts/chess-reference.py",
+    "test:chess": "node --experimental-strip-types --test tests/unit/chess*.node.test.ts",
+    "engine:prepare": "node scripts/prepare-stockfish.mjs",
+    "engine:enable-maia": "node scripts/enable-maia.mjs",
+    "test:maia": "pnpm build && node scripts/require-maia.mjs && playwright test tests/e2e/maia.spec.ts",
+    "engine:require-maia": "node scripts/require-maia.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",
+    "chessground": "9.2.1",
+    "chessops": "0.15.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
     "firebase": "13.5.0",
     "i18next": "26.4.3",
+    "maia3-js": "0.2.0",
+    "onnxruntime-web": "1.31.1",
     "react": "19.1.1",
     "react-dom": "19.1.1",
     "react-i18next": "17.1.13",
-    "zustand": "5.0.5",
-    "class-variance-authority": "0.7.1",
-    "clsx": "2.1.1",
-    "tailwind-merge": "3.3.0"
+    "stockfish": "18.0.8",
+    "tailwind-merge": "3.3.0",
+    "zustand": "5.0.5"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
