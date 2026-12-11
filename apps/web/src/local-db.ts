@@ -1,0 +1,6 @@
+import type {Preferences} from '../../../packages/shared-contracts/src/index.ts';
+import {normalizePreferences} from '../../../packages/shared-contracts/src/index.ts';
+const DB='naqlachess64-local';
+function openDB():Promise<IDBDatabase>{return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('IDB_UNAVAILABLE'));return;}const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('preferences'))r.result.createObjectStore('preferences');};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(new Error('IDB_BLOCKED'));});}
+export async function storePreferences(prefs:Preferences){const db=await openDB();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction('preferences','readwrite');tx.objectStore('preferences').put(prefs,'current');tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}finally{db.close();}}
+export async function readStoredPreferences():Promise<Preferences|null>{const db=await openDB();try{return await new Promise((resolve,reject)=>{const r=db.transaction('preferences','readonly').objectStore('preferences').get('current');r.onsuccess=()=>resolve(r.result?normalizePreferences(r.result):null);r.onerror=()=>reject(r.error);});}finally{db.close();}}

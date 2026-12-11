@@ -1,0 +1,3 @@
+Node actual: v22.16.0
+Portable tests: 27 passed
+Preflight on actual Node: expected reject (exit 1)

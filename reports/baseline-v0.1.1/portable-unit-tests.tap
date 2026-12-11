@@ -1,0 +1,159 @@
+TAP version 13
+# (node:971) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"event":"api_error","requestId":"34c4a7d1-a292-4ade-9516-3ce8f969ac0b","route":"/api/me","kind":"Error"}
+# Subtest: variant allowlist
+ok 1 - variant allowlist
+  ---
+  duration_ms: 1.780219
+  type: 'test'
+  ...
+# Subtest: preference defaults and sanitation
+ok 2 - preference defaults and sanitation
+  ---
+  duration_ms: 0.246543
+  type: 'test'
+  ...
+# Subtest: profile validation and no mass assignment
+ok 3 - profile validation and no mass assignment
+  ---
+  duration_ms: 0.412803
+  type: 'test'
+  ...
+# Subtest: reject secret and non-HTTPS configuration
+ok 4 - reject secret and non-HTTPS configuration
+  ---
+  duration_ms: 0.47646
+  type: 'test'
+  ...
+# Subtest: legacy anon JWT role only
+ok 5 - legacy anon JWT role only
+  ---
+  duration_ms: 1.691525
+  type: 'test'
+  ...
+# Subtest: liveness truthful without service configuration
+ok 6 - liveness truthful without service configuration
+  ---
+  duration_ms: 25.49414
+  type: 'test'
+  ...
+# Subtest: config allowlist does not expose arbitrary env secrets
+ok 7 - config allowlist does not expose arbitrary env secrets
+  ---
+  duration_ms: 0.965288
+  type: 'test'
+  ...
+# Subtest: HTTP routing and methods
+ok 8 - HTTP routing and methods
+  ---
+  duration_ms: 1.372813
+  type: 'test'
+  ...
+# Subtest: protected route requires token and configuration
+ok 9 - protected route requires token and configuration
+  ---
+  duration_ms: 1.162576
+  type: 'test'
+  ...
+# Subtest: cross-origin request rejected
+ok 10 - cross-origin request rejected
+  ---
+  duration_ms: 0.752677
+  type: 'test'
+  ...
+# Subtest: invalid session rejected by upstream identity provider
+ok 11 - invalid session rejected by upstream identity provider
+  ---
+  duration_ms: 1.62813
+  type: 'test'
+  ...
+# Subtest: authenticated profile retrieved with caller token and owner filter
+ok 12 - authenticated profile retrieved with caller token and owner filter
+  ---
+  duration_ms: 1.340916
+  type: 'test'
+  ...
+# Subtest: profile update uses verified identity and valid patch
+ok 13 - profile update uses verified identity and valid patch
+  ---
+  duration_ms: 1.750234
+  type: 'test'
+  ...
+# Subtest: invalid patch, content type and size denied
+ok 14 - invalid patch, content type and size denied
+  ---
+  duration_ms: 2.979131
+  type: 'test'
+  ...
+# Subtest: upstream outage returns a non-sensitive failure
+ok 15 - upstream outage returns a non-sensitive failure
+  ---
+  duration_ms: 0.840931
+  type: 'test'
+  ...
+# Subtest: FCM worker config injection only includes public config
+ok 16 - FCM worker config injection only includes public config
+  ---
+  duration_ms: 1.01339
+  type: 'test'
+  ...
+# Subtest: public source URL is restricted to HTTPS GitHub repositories
+ok 17 - public source URL is restricted to HTTPS GitHub repositories
+  ---
+  duration_ms: 0.226242
+  type: 'test'
+  ...
+# Subtest: all forbidden C0, DEL and bidi control codepoints rejected
+ok 18 - all forbidden C0, DEL and bidi control codepoints rejected
+  ---
+  duration_ms: 0.666607
+  type: 'test'
+  ...
+# Subtest: Unicode display name max length remains codepoint based
+ok 19 - Unicode display name max length remains codepoint based
+  ---
+  duration_ms: 0.171689
+  type: 'test'
+  ...
+# Subtest: release version matches corrective P0
+ok 20 - release version matches corrective P0
+  ---
+  duration_ms: 1.267154
+  type: 'test'
+  ...
+# (node:972) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: audit permits valid nonempty clean graph
+ok 21 - audit permits valid nonempty clean graph
+  ---
+  duration_ms: 0.897096
+  type: 'test'
+  ...
+# Subtest: audit rejects low and higher severity findings
+ok 22 - audit rejects low and higher severity findings
+  ---
+  duration_ms: 0.274425
+  type: 'test'
+  ...
+# Subtest: audit rejects missing, empty, invalid or inconsistent report
+ok 23 - audit rejects missing, empty, invalid or inconsistent report
+  ---
+  duration_ms: 0.213202
+  type: 'test'
+  ...
+# Subtest: original audit baseline has 84 distinct advisories and 98 reported instances
+ok 24 - original audit baseline has 84 distinct advisories and 98 reported instances
+  ---
+  duration_ms: 7.478126
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 227.415905

@@ -1,0 +1,1 @@
+PASS: JSON, YAML configuration parsing; 14 dependency groups / 84 advisory mappings; 2 historical input files verified byte-for-byte; all original non-report files retained; staging Worker name verified. No live dependency resolution implied.

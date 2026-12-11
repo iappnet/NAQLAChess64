@@ -1,0 +1,12 @@
+{
+  "basis": "reports/baseline-v0.1.2/pnpm-lock.yaml",
+  "advisory": "GHSA-3924-r96c-gp9w",
+  "old": "11.0.8",
+  "new": "11.0.12",
+  "parent": "@typescript-eslint/typescript-estree@8.75.0(typescript@5.8.3)",
+  "unchanged_other_packages": true,
+  "original_package_entries": 549,
+  "candidate_package_entries": 548,
+  "integrity_reused": "sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==",
+  "status": "structural comparison passed; not pnpm-validated or live-audited"
+}

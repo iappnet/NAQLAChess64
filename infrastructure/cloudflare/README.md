@@ -1,0 +1,2 @@
+# Cloudflare P0
+The one development Worker resource is named `naqlachess64`. Logical environment `staging` is retained for scoped variables, secrets and CI; `wrangler deploy --env staging` targets that resource. Production config is reserved and the pnpm production command is blocked in P0. No Pages build in parallel. `pnpm worker:dev` builds Static Assets first. Only public client config bindings are exposed; deployment credentials stay in GitHub Secrets. No DB service-role key. DO, R2, Queues are later phases. Logs contain error class/request ID only.

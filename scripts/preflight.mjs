@@ -1,0 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { pnpm, requireSuccess } from './process-tools.mjs';
+import { isSupportedNode } from './runtime-policy.mjs';
+const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url),'utf8'));
+if (!isSupportedNode(process.version)) throw new Error(`Node ${process.version} is unsupported; use nvm install 24.24.0 and nvm use 24.24.0. Required: ${pkg.engines.node}. Firebase 13.5.0 requires a Node 24-compatible toolchain.`);
+const result = pnpm(['--version'],true);
+requireSuccess(result,'pnpm version');
+const expected = pkg.packageManager.split('@').at(-1);
+if (result.stdout.trim() !== expected) throw new Error(`Expected pnpm ${expected}, found ${result.stdout.trim()}`);
+console.log(`Preflight PASS: Node ${process.version}; pnpm ${result.stdout.trim()}; ${process.platform}/${process.arch}`);

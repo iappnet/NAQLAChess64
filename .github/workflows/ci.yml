@@ -1,0 +1,60 @@
+name: CI - P0 quality gate
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+      - run: npm install --global pnpm@10.11.0
+      - name: Require reviewed lockfile
+        run: test -f pnpm-lock.yaml || (echo 'Generate pnpm-lock.yaml using pnpm install --lockfile-only --no-frozen-lockfile, review and commit it.' && exit 1)
+      - run: pnpm preflight
+      - run: pnpm install --lockfile-only --frozen-lockfile --ignore-scripts
+      - run: pnpm audit:strict
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:portable
+      - run: pnpm verify
+      - run: pnpm audit:strict
+      - run: pnpm sbom
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-build-reports
+          path: |
+            playwright-report/
+            test-results/
+            artifacts/
+            apps/web/dist/
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+      - run: npm install --global pnpm@10.11.0
+      - run: pnpm preflight
+      - run: pnpm install --lockfile-only --frozen-lockfile --ignore-scripts
+      - run: pnpm audit:strict
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec supabase start
+      - run: pnpm exec supabase db reset --local
+      - run: pnpm db:test
+      - if: always()
+        run: pnpm exec supabase stop --no-backup

@@ -1,0 +1,55 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "naqlachess64",
+  "main": "apps/api/src/index.ts",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./apps/web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*",
+      "/fcm-sw.js"
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "env": {
+    "staging": {
+      "name": "naqlachess64",
+      "vars": {
+        "APP_ENV": "staging",
+        "GOOGLE_ENABLED": "false",
+        "ANONYMOUS_ENABLED": "false"
+      },
+      "assets": {
+        "directory": "./apps/web/dist",
+        "binding": "ASSETS",
+        "not_found_handling": "single-page-application",
+        "run_worker_first": [
+          "/api/*",
+          "/fcm-sw.js"
+        ]
+      }
+    },
+    "production": {
+      "name": "naqlachess64-production",
+      "vars": {
+        "APP_ENV": "production",
+        "GOOGLE_ENABLED": "false",
+        "ANONYMOUS_ENABLED": "false"
+      },
+      "assets": {
+        "directory": "./apps/web/dist",
+        "binding": "ASSETS",
+        "not_found_handling": "single-page-application",
+        "run_worker_first": [
+          "/api/*",
+          "/fcm-sw.js"
+        ]
+      }
+    }
+  }
+}

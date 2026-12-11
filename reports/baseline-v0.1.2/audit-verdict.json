@@ -1,0 +1,12 @@
+{
+  "pass": false,
+  "reason": "1 findings; 1 distinct advisories",
+  "counts": {
+    "info": 0,
+    "low": 1,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+  },
+  "exitCode": 1
+}

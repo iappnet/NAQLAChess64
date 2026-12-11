@@ -1,0 +1,5 @@
+Exit code: 0
+Independent API/contracts tsc exit: 0
+Syntax transpile exit: 0
+Local HTTP smoke exit: 0
+npm registry check exit: 1

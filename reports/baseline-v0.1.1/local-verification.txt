@@ -1,0 +1,1 @@
+P0 v0.1.1: local portable tests 24/24, HTTP smoke 5/5, restricted strict TypeScript pass, syntax diagnostics 0 for 19 TS/TSX files. New full dependency installation and audit are blocked by npm registry DNS failure. Historical reports are not new results.
